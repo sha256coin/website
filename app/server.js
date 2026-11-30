@@ -407,6 +407,8 @@ const LEGACY_ASSETS = {
   "/theme.css": "css/theme.css",
   "/script.js": "js/script.js",
   "/easter-egg.js": "js/easter-egg.js",
+  // used by external links (the Discord bot embeds it)
+  "/s256_logo.png": "img/s256_logo.png",
 };
 Object.keys(LEGACY_ASSETS).forEach((url) => {
   app.get(url, (req, res) => res.sendFile(path.join(SITE_DIR, LEGACY_ASSETS[url])));
