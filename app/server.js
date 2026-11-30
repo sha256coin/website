@@ -517,8 +517,9 @@ app.use((err, req, res, next) => {
 });
 
 // Start server
-app.listen(PORT, () => {
-  console.log(`S256 Website running on http://localhost:${PORT}`);
+// Only nginx talks to this server, so listen on the loopback address only.
+app.listen(PORT, "127.0.0.1", () => {
+  console.log(`S256 Website running on http://127.0.0.1:${PORT}`);
   console.log("Security enabled: Helmet + Rate Limiting + Input Validation");
   console.log("RPC Proxy available at /rpc (180 req/min per IP)");
   if (!RPC_CONFIG.user) {
