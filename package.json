@@ -2,10 +2,10 @@
   "name": "s256-website",
   "version": "1.0.0",
   "description": "S256 Cryptocurrency Official Website",
-  "main": "server.js",
+  "main": "app/server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "start": "node app/server.js",
+    "dev": "node app/server.js"
   },
   "keywords": [
     "s256",

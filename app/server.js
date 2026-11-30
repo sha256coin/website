@@ -1,4 +1,5 @@
-require("dotenv").config();
+// .env sits in the project root, next to package.json
+require("dotenv").config({ path: require("path").join(__dirname, "..", ".env") });
 const express = require("express");
 const path = require("path");
 const helmet = require("helmet");
@@ -10,7 +11,7 @@ const app = express();
 
 // Only this folder is served to the public. Server code, config and scripts live
 // next to it and cannot be reached by URL.
-const SITE_DIR = path.join(__dirname, "site");
+const SITE_DIR = path.join(__dirname, "..", "site");
 const PORT = process.env.PORT || 8080;
 
 // RPC Configuration from environment variables

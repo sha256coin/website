@@ -1,4 +1,5 @@
-require('dotenv').config();
+// .env sits in the project root, next to package.json
+require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 const express = require('express');
 const path = require('path');
 const helmet = require('helmet');
