@@ -409,9 +409,10 @@ const LEGACY_ASSETS = {
   "/easter-egg.js": "js/easter-egg.js",
   // used by external links (the Discord bot embeds it)
   "/s256_logo.png": "img/s256_logo.png",
-  // crawler files live in static/ but are requested from the root
+  // crawler files (robots, llms, sitemap) live in static/ but are requested from the root
   "/robots.txt": "static/robots.txt",
   "/llms.txt": "static/llms.txt",
+  "/sitemap.xml": "static/sitemap.xml",
 };
 Object.keys(LEGACY_ASSETS).forEach((url) => {
   app.get(url, (req, res) => res.sendFile(path.join(SITE_DIR, LEGACY_ASSETS[url])));

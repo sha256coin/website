@@ -35,12 +35,11 @@ package.json, deploy.sh            dependencies and the old install script (not 
 site/                              the only folder served to the public
   *.html                           pages (URLs are the file names, plus /mining, /faucet, /privacy, /terms, /risk-disclosure)
   css/  js/                        stylesheets and scripts
-  img/  public/  static/           images, logos, favicon, COIN_SUPPLY.txt, robots.txt, llms.txt
-  sitemap.xml
+  img/  public/  static/           images, logos, favicon, COIN_SUPPLY.txt, robots.txt, llms.txt, sitemap.xml
 ```
 
 `app/server.js` serves `site/` and proxies the faucet (`/faucet/status`, `/faucet/claim`) to the faucet service
-on the same machine. The web wallet at `/web-wallet/` is hosted by its own server, see the `web-wallet` repo (`server/`). Old root URLs for the stylesheets and scripts (`/styles.css` and so on) still work, and `/robots.txt`, `/llms.txt` and `/s256_logo.png` are served from `static/` and `img/` at the root.
+on the same machine. The web wallet at `/web-wallet/` is hosted by its own server, see the `web-wallet` repo (`server/`). Old root URLs for the stylesheets and scripts (`/styles.css` and so on) still work, and `/robots.txt`, `/llms.txt`, `/sitemap.xml` and `/s256_logo.png` are served from `static/` and `img/` at the root.
 
 ## Running Locally
 
