@@ -17,8 +17,8 @@ jobs:
         with:
           # Files/folders to never overwrite or touch on the VPS. The action has
           # no exclude input, so they go in switches (run through sh -c, hence
-          # the quotes). Everything under site/ (pages, css, js, images, robots.txt,
-          # llms.txt, static/COIN_SUPPLY.txt) is deployed, so its changes go live.
+          # the quotes). Everything under site/ (pages, css, js, images, static/robots.txt,
+          # static/llms.txt, static/COIN_SUPPLY.txt) is deployed, so its changes go live.
           switches: >-
             -avzr
             --exclude='.git/'
