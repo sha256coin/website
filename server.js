@@ -35,11 +35,11 @@ app.use(
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "'unsafe-inline'"], // Required for static HTML with inline scripts
+        scriptSrc: ["'self'", "'unsafe-inline'", "https://challenges.cloudflare.com"], // Required for static HTML with inline scripts
         scriptSrcAttr: ["'unsafe-inline'"],
         styleSrc: ["'self'", "'unsafe-inline'", "https://cdnjs.cloudflare.com", "https://fonts.googleapis.com"], // Inline styles needed for dynamic theming  Added cjsjs for Font Awesome CSS
         imgSrc: ["'self'", "data:", "https:"],
-        connectSrc: ["'self'", "https://explorer.sha256coin.eu"],
+        connectSrc: ["'self'", "https://explorer.sha256coin.eu", "https://challenges.cloudflare.com"],
         fontSrc: ["'self'", "https://cdnjs.cloudflare.com", "https://fonts.gstatic.com"],
         objectSrc: ["'none'"],
         mediaSrc: ["'self'"],
@@ -47,6 +47,7 @@ app.use(
           "'self'",
           "https://www.youtube.com",
           "https://*.youtube.com",
+          "https://challenges.cloudflare.com", // Turnstile on the faucet page
         ],
         baseUri: ["'self'"],
         formAction: ["'self'"],
@@ -365,6 +366,43 @@ app.options("/rpc", (req, res) => {
   res.status(204).send();
 });
 
+// Faucet: the page is faucet.html; these two routes pass the page's calls on
+// to the faucet service, which listens on this machine only. The visitor's
+// address is set (not appended) so it cannot be spoofed, the faucet keys its
+// per-visitor limits on it.
+const FAUCET_URL = process.env.FAUCET_URL || "http://127.0.0.1:3100";
+const faucetClaimLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 10,
+  message: { ok: false, reason: "rate_limited", retryAfterMs: 60000 },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+async function faucetProxy(req, res, path, init) {
+  try {
+    const upstream = await fetch(FAUCET_URL + path, {
+      ...init,
+      headers: { ...(init.headers || {}), "x-forwarded-for": req.ip },
+      signal: AbortSignal.timeout(20000),
+    });
+    const body = await upstream.text();
+    res.status(upstream.status).type("application/json").set("Cache-Control", "no-store").send(body);
+  } catch (err) {
+    res.status(502).json({ ok: false, reason: "faucet_unavailable" });
+  }
+}
+
+app.get("/faucet/status", apiLimiter, (req, res) => faucetProxy(req, res, "/faucet/status", { method: "GET" }));
+
+app.post("/faucet/claim", faucetClaimLimiter, (req, res) =>
+  faucetProxy(req, res, "/faucet/claim", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ address: req.body && req.body.address, turnstileToken: req.body && req.body.turnstileToken }),
+  }),
+);
+
 // Apply stricter rate limiting to downloads before static middleware
 app.use("/downloads", downloadLimiter);
 
@@ -408,6 +446,11 @@ app.get("/media.html", (req, res) => {
 // Serve media kit page
 app.get("/media_kit.html", (req, res) => {
   res.sendFile(path.join(__dirname, "media_kit.html"));
+});
+
+// Clean URL for the faucet page
+app.get("/faucet", (req, res) => {
+  res.sendFile(path.join(__dirname, "faucet.html"));
 });
 
 // Serve mining page

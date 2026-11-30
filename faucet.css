@@ -1,0 +1,48 @@
+/* Faucet page: builds on the shared pool-card / market-notice styles in theme.css */
+.faucet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (max-width: 800px) { .faucet-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.faucet-form { display: grid; gap: 1rem; }
+
+.faucet-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: var(--bg-main);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+.faucet-input:focus {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+  border-color: var(--amber);
+}
+.faucet-input::placeholder { color: var(--text-light); }
+
+#faucet-turnstile { min-height: 65px; }
+#faucet-submit { justify-self: start; font-family: inherit; cursor: pointer; }
+#faucet-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.faucet-result {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.faucet-result:empty { display: none; }
+.faucet-result.ok { color: #2fbf71; }
+.faucet-result.err { color: #e5484d; }
+.faucet-result code, .faucet-refill code, .faucet-muted code { font-family: var(--font-mono); overflow-wrap: anywhere; }
+.faucet-result a { color: var(--primary); }
+
+.faucet-muted { color: var(--text-light); margin: 0; }
+.faucet-small { font-size: 0.88rem; }
+
+.faucet-refill { margin-top: 1.5rem; }
