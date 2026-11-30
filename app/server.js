@@ -137,7 +137,6 @@ app.use((req, res, next) => {
     "package.json",
     "package-lock.json",
     "server.js",
-    "web-wallet-server.js",
     "deploy.sh",
     ".md",
     ".log",

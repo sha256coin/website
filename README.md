@@ -30,8 +30,7 @@ Official website for SHA256coin (S256) cryptocurrency.
 ```
 app/                               server code and pm2 config (not served)
   server.js                        the website: serves site/, proxies the faucet and RPC
-  web-wallet-server.js             hosts the Flutter web wallet
-  ecosystem.config.js              pm2 config for both (pm2 start app/ecosystem.config.js)
+  ecosystem.config.js              pm2 config (pm2 start app/ecosystem.config.js)
 package.json, deploy.sh            dependencies and the old install script (not served)
 site/                              the only folder served to the public
   *.html                           pages (URLs are the file names, plus /mining, /faucet, /privacy, /terms, /risk-disclosure)
@@ -41,7 +40,7 @@ site/                              the only folder served to the public
 ```
 
 `app/server.js` serves `site/` and proxies the faucet (`/faucet/status`, `/faucet/claim`) to the faucet service
-on the same machine. Old root URLs for the stylesheets and scripts (`/styles.css` and so on) still work.
+on the same machine. The web wallet at `/web-wallet/` is hosted by its own server, see the `web-wallet` repo (`server/`). Old root URLs for the stylesheets and scripts (`/styles.css` and so on) still work.
 
 ## Running Locally
 

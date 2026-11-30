@@ -1,4 +1,4 @@
-// pm2 start app/ecosystem.config.js   (run from anywhere; both apps use the project root as their folder)
+// pm2 start app/ecosystem.config.js   (run from anywhere; the app uses the project root as its folder)
 const path = require("path");
 const root = path.join(__dirname, "..");
 
@@ -18,15 +18,6 @@ module.exports = {
       error_file: "logs/error.log",
       out_file: "logs/out.log",
       time: true,
-    },
-    {
-      // Hosts the Flutter web wallet (WEB_WALLET_PATH) on :8081 behind nginx /web-wallet/
-      name: "web-wallet",
-      script: "app/web-wallet-server.js",
-      cwd: root,
-      exec_mode: "fork",
-      autorestart: true,
-      watch: false,
     },
   ],
 };
