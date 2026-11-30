@@ -1,0 +1,39 @@
+# S256 (SHA256Coin)
+
+> S256 is an open-source proof-of-work cryptocurrency that uses the same SHA-256 algorithm as Bitcoin, with Bitcoin's main parameters doubled or multiplied: 20-minute blocks, 84 million total supply, a 100-coin block reward and a 16-year halving. It has no corporate entity, no pre-sale, no pre-mine and no developer allocation. The genesis block was mined on 30 November 2025. Any Bitcoin SHA-256 ASIC can mine it, and merged mining (AuxPoW) has been active since block 17,500.
+
+Key facts, as published on the website:
+- Algorithm: SHA-256 proof of work. Block time: 20 minutes. Total supply: 84M. Block reward: 100 S256. Halving every 16 years.
+- Network port 25256. Addresses start with `S` (legacy), `8` (script) or `s21q...` (bech32, prefix `s2`).
+- Current node release: S256 Core v3.0.2 (Linux, Windows, macOS). Wallets: web wallet and an Android app.
+- The website is for technical and informational purposes only. Nothing on it is investment, financial, legal or tax advice. Third-party exchanges and pools listed on it are not run by the S256 project.
+
+## Main pages
+
+- [Home](https://sha256coin.eu/): overview, live network statistics, specifications, downloads for the current release.
+- [Whitepaper](https://sha256coin.eu/whitepaper.html): design, parameters and economics of S256.
+- [Mining](https://sha256coin.eu/mining.html): how to mine with any SHA-256 ASIC, pool and stratum settings, setup guide.
+- [Markets](https://sha256coin.eu/markets.html): exchanges and market-data sites that list S256, with safety checks and legal and tax notes. Information only.
+- [Faucet](https://sha256coin.eu/faucet.html): free small amounts of S256 to try a wallet, one claim per day, from the website or the Discord `/faucet` command.
+- [Partners](https://sha256coin.eu/partners.html): infrastructure and data partners.
+- [Media](https://sha256coin.eu/media.html) and [Media kit](https://sha256coin.eu/media_kit.html): reviews, community content, logos and brand resources.
+
+## Tools and source code
+
+- [Block explorer](https://explorer.sha256coin.eu): blocks, transactions, addresses and network status.
+- [Web wallet](https://sha256coin.eu/web-wallet/): browser wallet.
+- [S256 wallet for Android](https://play.google.com/store/apps/details?id=eu.sha256coin.s256_wallet): Google Play.
+- [Node releases](https://github.com/sha256coin/s256-core/releases/latest): S256 Core binaries and checksums.
+- [GitHub organisation](https://github.com/sha256coin): source code of the node, explorer, web and Android wallets, faucet, Discord bot and this website.
+
+## Community and contact
+
+- [Discord](https://discord.gg/dtn58HrC94), [Telegram](https://t.me/s256coin), [X](https://x.com/s256coin), [Bitcointalk announcement](https://bitcointalk.org/index.php?topic=5567429.msg66131557#msg66131557)
+- Email: info@sha256coin.eu, contact@sha256coin.eu
+
+## Optional
+
+- [Risk disclosure](https://sha256coin.eu/risk-disclosure.html)
+- [Terms of use](https://sha256coin.eu/terms.html)
+- [Privacy policy](https://sha256coin.eu/privacy.html)
+- [Android wallet privacy policy](https://sha256coin.eu/android-privacy.html)

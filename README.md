@@ -3,7 +3,7 @@
 Official website for SHA256coin (S256) cryptocurrency.
 
 <p align="center">
-  <img src="public/s256_brand.png" alt="S256 Website" width="128">
+  <img src="site/public/s256_brand.png" alt="S256 Website" width="128">
 </p>
 
 <p align="center">
@@ -24,6 +24,21 @@ Official website for SHA256coin (S256) cryptocurrency.
 - Download links for wallet software
 - Mining pool directory
 - Exchange listings
+
+## Layout
+
+```
+server.js, web-wallet-server.js    the Node/Express apps (not served)
+package.json, ecosystem.config.js  dependencies and pm2 config (not served)
+site/                              the only folder served to the public
+  *.html                           pages (URLs are the file names, plus /mining, /faucet, /privacy, /terms, /risk-disclosure)
+  css/  js/                        stylesheets and scripts
+  img/  public/  static/           images, logos, favicon, COIN_SUPPLY.txt
+  robots.txt  sitemap.xml  llms.txt
+```
+
+`server.js` serves `site/` and proxies the faucet (`/faucet/status`, `/faucet/claim`) to the faucet service
+on the same machine. Old root URLs for the stylesheets and scripts (`/styles.css` and so on) still work.
 
 ## Running Locally
 

@@ -17,8 +17,8 @@ jobs:
         with:
           # Files/folders to never overwrite or touch on the VPS. The action has
           # no exclude input, so they go in switches (run through sh -c, hence
-          # the quotes). Served files (easter-egg.js, partner logos, robots.txt,
-          # static/COIN_SUPPLY.txt) are not excluded so their changes deploy.
+          # the quotes). Everything under site/ (pages, css, js, images, robots.txt,
+          # llms.txt, static/COIN_SUPPLY.txt) is deployed, so its changes go live.
           switches: >-
             -avzr
             --exclude='.git/'
@@ -28,11 +28,8 @@ jobs:
             --exclude='logs/'
             --exclude='/.rsyncignore'
             --exclude='/DEPLOYMENT.md'
-            --exclude='/docs/'
-            --exclude='/downloads/'
             --exclude='/package-lock.json'
-            --exclude='/whitepaper.pdf'
-            --exclude='/img/janos_profile.jpg'
+            --exclude='/site/img/janos_profile.jpg'
             --exclude='*.md'
           path: ./
           remote_path: /

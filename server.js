@@ -7,6 +7,10 @@ const cors = require("cors");
 const http = require("http");
 
 const app = express();
+
+// Only this folder is served to the public. Server code, config and scripts live
+// next to it and cannot be reached by URL.
+const SITE_DIR = path.join(__dirname, "site");
 const PORT = process.env.PORT || 8080;
 
 // RPC Configuration from environment variables
@@ -109,13 +113,6 @@ const apiLimiter = rateLimit({
   message: { error: "Too many API requests, please slow down." },
   standardHeaders: true,
   legacyHeaders: false,
-});
-
-// Rate Limiting - Downloads (more restrictive)
-const downloadLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 20, // Limit downloads to 20 per 15 minutes
-  message: { error: "Too many download requests, please try again later." },
 });
 
 // Rate Limiting - RPC (wallets with many UTXOs make hundreds of calls per send)
@@ -403,12 +400,21 @@ app.post("/faucet/claim", faucetClaimLimiter, (req, res) =>
   }),
 );
 
-// Apply stricter rate limiting to downloads before static middleware
-app.use("/downloads", downloadLimiter);
+// The stylesheets and scripts used to sit at the site root. Keep those URLs
+// working for pages that are already open or cached.
+const LEGACY_ASSETS = {
+  "/styles.css": "css/styles.css",
+  "/theme.css": "css/theme.css",
+  "/script.js": "js/script.js",
+  "/easter-egg.js": "js/easter-egg.js",
+};
+Object.keys(LEGACY_ASSETS).forEach((url) => {
+  app.get(url, (req, res) => res.sendFile(path.join(SITE_DIR, LEGACY_ASSETS[url])));
+});
 
 // Serve static files
 app.use(
-  express.static(path.join(__dirname), {
+  express.static(SITE_DIR, {
     dotfiles: "deny",
     index: ["index.html"],
     maxAge: "1d", // Cache static assets
@@ -425,72 +431,72 @@ app.use(
 
 // Serve main page
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
+  res.sendFile(path.join(SITE_DIR, "index.html"));
 });
 
 // Serve whitepaper page
 app.get("/whitepaper.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "whitepaper.html"));
+  res.sendFile(path.join(SITE_DIR, "whitepaper.html"));
 });
 
 // Serve partners page
 app.get("/partners.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "partners.html"));
+  res.sendFile(path.join(SITE_DIR, "partners.html"));
 });
 
 // Serve media page
 app.get("/media.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "media.html"));
+  res.sendFile(path.join(SITE_DIR, "media.html"));
 });
 
 // Serve media kit page
 app.get("/media_kit.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "media_kit.html"));
+  res.sendFile(path.join(SITE_DIR, "media_kit.html"));
 });
 
 // Clean URL for the faucet page
 app.get("/faucet", (req, res) => {
-  res.sendFile(path.join(__dirname, "faucet.html"));
+  res.sendFile(path.join(SITE_DIR, "faucet.html"));
 });
 
 // Serve mining page
 app.get("/mining.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "mining.html"));
+  res.sendFile(path.join(SITE_DIR, "mining.html"));
 });
 
 // Clean URL for mining page
 app.get("/mining", (req, res) => {
-  res.sendFile(path.join(__dirname, "mining.html"));
+  res.sendFile(path.join(SITE_DIR, "mining.html"));
 });
 
 // Serve privacy policy page
 app.get("/privacy.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "privacy.html"));
+  res.sendFile(path.join(SITE_DIR, "privacy.html"));
 });
 
 // Clean URL for privacy policy
 app.get("/privacy", (req, res) => {
-  res.sendFile(path.join(__dirname, "privacy.html"));
+  res.sendFile(path.join(SITE_DIR, "privacy.html"));
 });
 
 // Serve terms page
 app.get("/terms.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "terms.html"));
+  res.sendFile(path.join(SITE_DIR, "terms.html"));
 });
 
 // Clean URL for terms page
 app.get("/terms", (req, res) => {
-  res.sendFile(path.join(__dirname, "terms.html"));
+  res.sendFile(path.join(SITE_DIR, "terms.html"));
 });
 
 // Serve risk disclosure page
 app.get("/risk-disclosure.html", (req, res) => {
-  res.sendFile(path.join(__dirname, "risk-disclosure.html"));
+  res.sendFile(path.join(SITE_DIR, "risk-disclosure.html"));
 });
 
 // Clean URL for risk disclosure page
 app.get("/risk-disclosure", (req, res) => {
-  res.sendFile(path.join(__dirname, "risk-disclosure.html"));
+  res.sendFile(path.join(SITE_DIR, "risk-disclosure.html"));
 });
 
 // Handle 404 - return proper 404, not index

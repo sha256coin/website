@@ -151,6 +151,34 @@
     });
   }
 
+  // Copy the refill address
+  var copyBtn = $("faucet-copy");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var text = $("faucet-topup").textContent;
+      var label = copyBtn.querySelector("span");
+      function done(ok) {
+        label.textContent = ok ? "Copied" : "Press Ctrl+C";
+        setTimeout(function () { label.textContent = "Copy"; }, 2000);
+      }
+      function fallback() {
+        var range = document.createRange();
+        range.selectNodeContents($("faucet-topup"));
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { /* selected, user can copy by hand */ }
+        done(ok);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
   loadStatus();
   setInterval(function () { if (!$("faucet-form") || !token) loadStatus(); }, 60000);
 })();
