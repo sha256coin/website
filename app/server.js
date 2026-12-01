@@ -40,8 +40,9 @@ app.use(
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "'unsafe-inline'", "https://challenges.cloudflare.com"], // Required for static HTML with inline scripts
-        scriptSrcAttr: ["'unsafe-inline'"],
+        // No inline scripts or handlers: pages load their code from /js/*.js
+        scriptSrc: ["'self'", "https://challenges.cloudflare.com"],
+        scriptSrcAttr: ["'none'"],
         styleSrc: ["'self'", "'unsafe-inline'", "https://cdnjs.cloudflare.com", "https://fonts.googleapis.com"], // Inline styles needed for dynamic theming  Added cjsjs for Font Awesome CSS
         imgSrc: ["'self'", "data:", "https:"],
         connectSrc: ["'self'", "https://explorer.sha256coin.eu", "https://challenges.cloudflare.com"],

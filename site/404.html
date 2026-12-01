@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/css/theme.css?v=2026110401" />
-  <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+  <script src="js/theme-init.js?v=2026120102"></script>
   <style>
     :root { --network-bar-height: 0px; }
     .navbar { top: 0 !important; }
@@ -220,33 +220,7 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var icon = document.querySelector(".theme-icon");
-      function setIcon() { icon.textContent = root.getAttribute("data-theme") === "dark" ? "☀️" : "🌙"; }
-      setIcon();
-      document.getElementById("theme-toggle").addEventListener("click", function () {
-        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        root.setAttribute("data-theme", next);
-        try { localStorage.setItem("theme", next); } catch (e) {}
-        setIcon();
-      });
-      var toggle = document.querySelector(".mobile-menu-toggle");
-      var links = document.querySelector(".nav-links");
-      toggle.addEventListener("click", function () {
-        toggle.classList.toggle("active");
-        links.classList.toggle("active");
-      });
-      document.getElementById("current-year").textContent = new Date().getFullYear();
-      // Show the requested address (textContent, so nothing is interpreted as HTML)
-      var p = location.pathname + location.search;
-      if (p && p !== "/404.html") {
-        document.getElementById("nf-path-text").textContent = p.length > 120 ? p.slice(0, 117) + "..." : p;
-        document.getElementById("nf-path").hidden = false;
-      }
-    })();
-  </script>
+  <script src="js/404.js?v=2026120102"></script>
 </body>
 
 </html>
