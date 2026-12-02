@@ -419,6 +419,14 @@ Object.keys(LEGACY_ASSETS).forEach((url) => {
   app.get(url, (req, res) => res.sendFile(path.join(SITE_DIR, LEGACY_ASSETS[url])));
 });
 
+// Profile photo, served from the root but linked from nowhere and kept out of
+// search results. The file is not in git (see .gitignore and deploy.yml); it is
+// copied to the VPS by hand.
+app.get("/janos_profile.jpg", (req, res) => {
+  res.setHeader("X-Robots-Tag", "noindex, noimageindex");
+  res.sendFile(path.join(SITE_DIR, "img/janos_profile.jpg"));
+});
+
 // Serve static files
 app.use(
   express.static(SITE_DIR, {
