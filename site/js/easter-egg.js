@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
       logoContainer.style.transition = 'opacity 2.5s ease';
 
       const logo = document.createElement('img');
-      logo.src = 'img/sha256coin_logo.png';
+      logo.src = '/public/sha256coin_logo.png';
       logo.style.maxWidth = '250px';
       logo.style.filter = 'brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%) drop-shadow(0 0 15px #00ff00)';
 

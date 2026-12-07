@@ -32,6 +32,7 @@ app/                               server code and pm2 config (not served)
   server.js                        the website: serves site/, proxies the faucet and RPC
   ecosystem.config.js              pm2 config (pm2 start app/ecosystem.config.js)
 package.json, deploy.sh            dependencies and the old install script (not served)
+tools/update-sitemap.py            sets the sitemap's <lastmod> dates from git (not served, not deployed)
 site/                              the only folder served to the public
   *.html                           pages (URLs are the file names, plus /mining, /faucet, /privacy, /terms, /risk-disclosure)
   css/  js/                        stylesheets and scripts
@@ -40,6 +41,10 @@ site/                              the only folder served to the public
 
 `app/server.js` serves `site/` and proxies the faucet (`/faucet/status`, `/faucet/claim`) to the faucet service
 on the same machine. The web wallet at `/web-wallet/` is hosted by its own server, see the `web-wallet` repo (`server/`). Old root URLs for the stylesheets and scripts (`/styles.css` and so on) still work, and `/robots.txt`, `/llms.txt`, `/sitemap.xml` and `/s256_logo.png` are served from `static/` and `img/` at the root.
+
+After changing a page, run `python3 tools/update-sitemap.py` before committing: it sets each page's `<lastmod>` in
+`site/static/sitemap.xml` to the date of its last content change in git (nav, footer, script/link tags and `?v=` bumps
+don't count; an uncommitted change counts as today). `--check` only reports and exits 1 if a date is stale.
 
 ## Running Locally
 
