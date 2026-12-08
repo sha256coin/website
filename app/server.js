@@ -1,5 +1,5 @@
 // .env sits in the project root, next to package.json
-require("dotenv").config({ path: require("path").join(__dirname, "..", ".env") });
+require("dotenv").config({ path: require("path").join(__dirname, "..", ".env"), quiet: true });
 const express = require("express");
 const path = require("path");
 const helmet = require("helmet");
@@ -100,7 +100,7 @@ app.use((req, res, next) => {
 // Rate Limiting - General
 const generalLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 1200, // Limit each IP to 1200 requests per windowMs
+  limit: 1200, // Limit each IP to 1200 requests per windowMs
   message: "Too many requests from this IP, please try again later.",
   standardHeaders: true,
   legacyHeaders: false,
@@ -111,7 +111,7 @@ const generalLimiter = rateLimit({
 // Rate Limiting - API endpoints
 const apiLimiter = rateLimit({
   windowMs: 1 * 60 * 1000, // 1 minute
-  max: 60, // 60 requests per minute
+  limit: 60, // 60 requests per minute
   message: { error: "Too many API requests, please slow down." },
   standardHeaders: true,
   legacyHeaders: false,
@@ -120,7 +120,7 @@ const apiLimiter = rateLimit({
 // Rate Limiting - RPC (wallets with many UTXOs make hundreds of calls per send)
 const rpcLimiter = rateLimit({
   windowMs: 1 * 60 * 1000, // 1 minute
-  max: 600, // Max 600 RPC requests per minute per IP (same as nginx rpc_req)
+  limit: 600, // Max 600 RPC requests per minute per IP (same as nginx rpc_req)
   message: { error: "Too many RPC requests, please slow down." },
   standardHeaders: true,
   legacyHeaders: false,
@@ -386,7 +386,7 @@ app.options("/rpc", (req, res) => {
 const FAUCET_URL = process.env.FAUCET_URL || "http://127.0.0.1:3100";
 const faucetClaimLimiter = rateLimit({
   windowMs: 60 * 1000,
-  max: 10,
+  limit: 10,
   message: { ok: false, reason: "rate_limited", retryAfterMs: 60000 },
   standardHeaders: true,
   legacyHeaders: false,
