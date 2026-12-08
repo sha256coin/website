@@ -170,6 +170,21 @@ app.use((req, res, next) => {
   next();
 });
 
+// A page asked for with a trailing slash ("/faucet/") would load, but its
+// relative links (css/styles.css) would then resolve under /faucet/ and fail,
+// leaving the page unstyled. Send such requests to the same URL without the
+// slash. Leading slashes and backslashes are collapsed into one slash, so a
+// path like "//example.com/" cannot become a redirect to another site.
+app.use((req, res, next) => {
+  if ((req.method !== "GET" && req.method !== "HEAD") || req.path === "/" || !req.path.endsWith("/")) {
+    return next();
+  }
+  const queryStart = req.originalUrl.indexOf("?");
+  const query = queryStart === -1 ? "" : req.originalUrl.slice(queryStart);
+  const target = "/" + req.path.replace(/^[\/\\]+/, "").replace(/\/+$/, "");
+  res.redirect(301, target + query);
+});
+
 app.use(
   cors({
     origin: function (origin, callback) {
@@ -432,6 +447,11 @@ app.use(
   express.static(SITE_DIR, {
     dotfiles: "deny",
     index: ["index.html"],
+    // Every page also answers without ".html" (/media_kit -> media_kit.html).
+    extensions: ["html"],
+    // No "/css" -> "/css/" redirect: the trailing-slash redirect above would
+    // send it straight back, a loop. A folder without an index is a 404.
+    redirect: false,
     maxAge: "1d", // Cache static assets
     etag: true,
     // Pages are always revalidated (a cheap 304 when unchanged), so a new
