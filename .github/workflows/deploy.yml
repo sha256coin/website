@@ -28,7 +28,6 @@ jobs:
             --exclude='logs/'
             --exclude='/.rsyncignore'
             --exclude='/DEPLOYMENT.md'
-            --exclude='/package-lock.json'
             --exclude='/tools/'
             --exclude='/site/img/janos_profile.jpg'
             --exclude='*.md'
