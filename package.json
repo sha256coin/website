@@ -5,7 +5,8 @@
   "main": "app/server.js",
   "scripts": {
     "start": "node app/server.js",
-    "dev": "node app/server.js"
+    "dev": "node app/server.js",
+    "test": "node --test \"test/*.test.js\""
   },
   "keywords": [
     "s256",

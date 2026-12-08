@@ -539,8 +539,13 @@ app.use((req, res) => {
   res.status(404).json({ error: "Not found" });
 });
 
-// Global error handler
+// Global error handler. Errors caused by the request itself (a body that is
+// too large or not valid JSON) carry a 4xx status: answer with it instead of
+// reporting a server error.
 app.use((err, req, res, next) => {
+  if (err.status >= 400 && err.status < 500) {
+    return res.status(err.status).json({ error: err.expose ? err.message : "Bad request" });
+  }
   console.error("Server error:", err.message);
   res.status(500).json({ error: "Internal server error" });
 });
