@@ -20,6 +20,8 @@ const RPC_CONFIG = {
   password: process.env.RPC_PASSWORD,
   host: process.env.RPC_HOST || "127.0.0.1",
   port: parseInt(process.env.RPC_PORT) || 25332,
+  // How long the node may stay silent before the visitor gets a 504
+  timeoutMs: parseInt(process.env.RPC_TIMEOUT_MS) || 30000,
 };
 
 // Validate RPC config on startup
@@ -326,7 +328,14 @@ app.post("/rpc", rpcLimiter, async (req, res) => {
       "Content-Length": Buffer.byteLength(rpcRequest),
       Authorization: `Basic ${auth}`,
     },
-    timeout: 30000,
+    timeout: RPC_CONFIG.timeoutMs,
+  };
+
+  // Exactly one reply per request. After a timeout or an oversized answer the
+  // request to the node is destroyed, which fires "error" as well; a second
+  // reply would throw outside any handler and take the whole website down.
+  const reply = (status, body) => {
+    if (!res.headersSent) res.status(status).json(body);
   };
 
   // Forward request to S256 RPC
@@ -337,29 +346,28 @@ app.post("/rpc", rpcLimiter, async (req, res) => {
       data += chunk;
       // Limit response size to 10MB
       if (data.length > 10000000) {
+        reply(500, { error: "Response too large" });
         rpcReq.destroy();
-        return res.status(500).json({ error: "Response too large" });
       }
     });
 
     rpcRes.on("end", () => {
       try {
         //console.log("DEBUG: Daemon raw response:", data); // <-- ADD THIS to log the raw response from the daemon for debugging purposes
-        const response = JSON.parse(data);
-        res.json(response);
+        reply(200, JSON.parse(data));
       } catch (e) {
-        res.status(500).json({ error: "Invalid RPC response" });
+        reply(500, { error: "Invalid RPC response" });
       }
     });
   });
 
   rpcReq.on("error", () => {
-    res.status(500).json({ error: "RPC connection failed" });
+    reply(500, { error: "RPC connection failed" });
   });
 
   rpcReq.on("timeout", () => {
+    reply(504, { error: "RPC timeout" });
     rpcReq.destroy();
-    res.status(504).json({ error: "RPC timeout" });
   });
 
   rpcReq.write(rpcRequest);

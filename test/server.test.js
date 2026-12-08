@@ -33,6 +33,8 @@ test.before(async () => {
   rpcNode = await listen(async (req, res) => {
     const body = JSON.parse(await readBody(req));
     rpcCalls.push({ auth: req.headers.authorization, body });
+    if (body.method === 'scantxoutset') return; // a node that never answers
+    if (body.method === 'getrawmempool') return res.end('"' + 'x'.repeat(11 * 1024 * 1024) + '"'); // over 10 MB
     res.setHeader('content-type', 'application/json');
     res.end(JSON.stringify({ result: 1234, error: null, id: body.id }));
   });
@@ -58,6 +60,7 @@ test.before(async () => {
       RPC_PASSWORD: 'test-pass',
       RPC_HOST: '127.0.0.1',
       RPC_PORT: String(rpcNode.address().port),
+      RPC_TIMEOUT_MS: '500',
       FAUCET_URL: `http://127.0.0.1:${faucet.address().port}`,
     },
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -77,6 +80,7 @@ test.before(async () => {
 
 test.after(() => {
   site.kill();
+  rpcNode.closeAllConnections();
   rpcNode.close();
   faucet.close();
 });
@@ -241,4 +245,21 @@ test('faucet: at most 10 claims a minute per visitor', async () => {
   assert.equal(faucetCalls.length, 0);
   await claim('203.0.113.51');
   assert.equal(faucetCalls.length, 1);
+});
+
+test('rpc: a node that times out or answers too much gets one error reply, and the site stays up', async () => {
+  let exited = false;
+  site.once('exit', () => (exited = true));
+
+  let res = await rpc({ method: 'scantxoutset', params: ['start', []] });
+  assert.equal(res.status, 504);
+  assert.deepEqual(await res.json(), { error: 'RPC timeout' });
+
+  res = await rpc({ method: 'getrawmempool' });
+  assert.equal(res.status, 500);
+  assert.deepEqual(await res.json(), { error: 'Response too large' });
+
+  await new Promise((resolve) => setTimeout(resolve, 300)); // let any late error event fire
+  assert.equal(exited, false, 'the website process crashed');
+  assert.equal((await get('/')).status, 200);
 });
