@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/theme.css?v=2026120504" />
-  <link rel="stylesheet" href="css/mining.css?v=2026121103" />
+  <link rel="stylesheet" href="css/mining.css?v=2026121104" />
   <script src="js/theme-init.js?v=2026120102"></script>
   <style>:root{--network-bar-height:0px}.navbar{top:0!important}</style>
 </head>
@@ -126,8 +126,16 @@
               <li><b>50277</b><span>250K</span><em>+ ESF</em></li>
             </ul>
           </div>
-          <p class="pc-note">Each tile shows the port, its start difficulty (VarDiff adjusts from there) and the coin solo
-            miners also merge-mine on it: add <code>vmesh=</code> or <code>esf=</code> with your address to the password.</p>
+          <p class="pc-note">Each tile shows the port, its start difficulty (VarDiff adjusts from there) and the coin that
+            solo miners merge-mine on the same shares. Add that coin&rsquo;s address to the password; without it the merged
+            blocks still count, but their reward stays in the pool wallet.</p>
+          <dl class="pc-config">
+            <div><dt>Username</dt><dd><code class="select-all">YOUR_S256_ADDRESS.worker1</code></dd></div>
+            <div><dt>Pass &middot; pool</dt><dd><code class="select-all">x</code></dd></div>
+            <div><dt>Pass &middot; solo</dt><dd><code class="select-all">m=solo,vmesh=YOUR_VMESH_ADDRESS</code></dd></div>
+            <div><dt>Pass &middot; :50277</dt><dd><code class="select-all">m=solo,esf=YOUR_ESF_ADDRESS</code></dd></div>
+          </dl>
+          <p class="pc-note">Optional in the password: <code>d=</code> sets the start difficulty, <code>md=</code> the minimum.</p>
           <div class="pc-actions">
             <a href="https://sha256-mining.go.ro:50300/" class="btn btn-primary" target="_blank" rel="noopener">Open Pool <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             <a href="https://sha256-mining.go.ro:50300/getting_started" class="btn btn-secondary" target="_blank" rel="noopener">Config Generator</a>
