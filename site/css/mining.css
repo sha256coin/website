@@ -83,6 +83,41 @@
 
 .mining-pools .pc-tags code { background: none; border: 0; padding: 0; color: var(--text); }
 
+/* coins merge-mined together with S256 */
+.pc-merge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}
+
+.pc-merge-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-light);
+}
+
+.pc-merge ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pc-merge li {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--primary);
+  border: 1px solid rgba(245, 165, 36, 0.4);
+  border-radius: 4px;
+  padding: 0.12rem 0.4rem;
+}
+
 /* two small facts side by side */
 .pc-stats {
   display: grid;
@@ -160,9 +195,7 @@
   font-style: normal;
   font-size: 0.7rem;
   color: var(--primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.3;
 }
 
 .pc-ports-locked p {
