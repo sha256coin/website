@@ -140,6 +140,15 @@
 }
 
 .pc-stats dd { margin: 0; color: var(--text); font-size: 0.88rem; line-height: 1.35; }
+.pc-stats dd a {
+  color: var(--primary);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.pc-stats dd a:hover { text-decoration-style: solid; }
+
+/* land below the fixed navbar when jumping to the explanation */
+#coinbase-payouts { scroll-margin-top: 90px; }
 
 /* stratum host once, then one tile per port */
 .pc-ports {

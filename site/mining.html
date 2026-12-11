@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/theme.css?v=2026120504" />
-  <link rel="stylesheet" href="css/mining.css?v=2026121104" />
+  <link rel="stylesheet" href="css/mining.css?v=2026121105" />
   <script src="js/theme-init.js?v=2026120102"></script>
   <style>:root{--network-bar-height:0px}.navbar{top:0!important}</style>
 </head>
@@ -161,7 +161,7 @@
             </ul>
           </div>
           <dl class="pc-stats">
-            <div><dt>Payouts</dt><dd>In the coinbase, to your address</dd></div>
+            <div><dt>Payouts</dt><dd>In the <a href="#coinbase-payouts">coinbase</a>, to your address</dd></div>
             <div><dt>Merged fee</dt><dd>Also 2%</dd></div>
           </dl>
           <div class="pc-ports">
@@ -226,7 +226,7 @@
         </article>
       </div>
 
-      <div class="info-card coinbase-note">
+      <div class="info-card coinbase-note" id="coinbase-payouts">
         <h3><i class="fa-solid fa-coins"></i> Coinbase payouts</h3>
         <p>The coinbase is the first transaction in every block: it creates the new block reward. Pools that pay in the
           coinbase write your address into that transaction, so the reward lands in your wallet the moment the block is
