@@ -45,6 +45,40 @@
             color: rgba(255, 255, 255, 0.8);
         }
 
+        .privacy-card h2 {
+            margin: 1.6rem 0 0.5rem;
+            font-size: 1.15rem;
+            color: var(--text, rgba(255, 255, 255, 0.92));
+        }
+
+        .privacy-card p + p {
+            margin-top: 0.8rem;
+        }
+
+        .privacy-card ul {
+            margin: 0.4rem 0 0;
+            padding-left: 1.3rem;
+            line-height: 1.7;
+            color: var(--text-light, rgba(255, 255, 255, 0.8));
+        }
+
+        .privacy-card ul + p {
+            margin-top: 0.8rem;
+        }
+
+        .privacy-card li + li {
+            margin-top: 0.35rem;
+        }
+
+        .privacy-card a {
+            color: var(--primary, #f5a524);
+        }
+
+        .privacy-card .privacy-date {
+            font-size: 0.85rem;
+            margin-bottom: 1.2rem;
+        }
+
         .privacy-card em {
             color: rgba(255, 255, 255, 0.92);
         }
@@ -99,6 +133,7 @@
                     <a href="media.html">Media</a>
                 </li>
                 <li><a href="faucet.html">Faucet</a></li>
+                <li><a href="timestamp.html">Timestamp</a></li>
                 <li>
                   <a href="https://explorer.sha256coin.eu" class="btn-explorer">Explorer</a>
                 </li>
@@ -118,18 +153,66 @@
         <div class="container">
             <section class="privacy-card">
                 <h1>Privacy Policy</h1>
-                <p style="font-size:0.85rem; color:rgba(255,255,255,0.45); margin-bottom:1.2rem;">Effective date: June
-                    2026
-                </p>
+                <p class="privacy-date">Last updated: 12 December 2026</p>
 
-                <p><em>S256 does not collect, store, or process any personal data. Transactions in the Web Wallet and
-                        Android Wallet are signed locally on your device; your seed phrases and private keys are never
-                        transmitted to any server. We do not use tracking cookies, analytics services, or any
-                        third-party data processors. Server logs may temporarily record IP addresses strictly for
-                        infrastructure security and DDoS prevention purposes; these logs are not shared with third
-                        parties. Both wallets are designed as fully noncustodial solutions where users maintain
-                        complete control and ownership of their funds at all times.</em>
-                </p>
+                <p>This policy covers the website sha256coin.eu, including the web wallet, the faucet and the
+                    timestamp page. The Android wallet has <a href="android-privacy.html">its own policy</a>.</p>
+
+                <h2>In short</h2>
+                <ul>
+                    <li>There are no accounts, no tracking cookies, no analytics and no advertising.</li>
+                    <li>Wallets sign transactions on your own device. Your seed phrase and private keys are never
+                        sent to any server.</li>
+                    <li>We keep only what a service needs to work and to prevent abuse, and only for as long as it
+                        needs it. We do not sell or share it.</li>
+                    <li>Anything written to the S256 blockchain (addresses, transactions, timestamps) is public and
+                        permanent. Nobody, including us, can delete it.</li>
+                </ul>
+
+                <h2>Server logs</h2>
+                <p>Like any web server, ours records each request: your IP address, the time, the page asked for
+                    and your browser's user agent. We use these logs only for security and to stop attacks and
+                    abuse. They are deleted automatically after at most about a month and are not shared.</p>
+
+                <h2>Web wallet</h2>
+                <p>The web wallet runs in your browser and signs transactions there; your seed phrase and keys
+                    are never sent to our server. To show balances and send coins, the wallet asks our S256 node
+                    (through sha256coin.eu/rpc) about your addresses and passes on transactions you have already
+                    signed. These requests appear in the server logs above; we keep no other record of them.</p>
+
+                <h2>Faucet</h2>
+                <p>To allow one claim per day, the faucet keeps a record of each claim: the address paid, the
+                    amount, the transaction and the time, and who claimed it: your Discord user ID if you used the
+                    Discord command, or your IP address if you used this website. The IP address is removed from the
+                    record after 48 hours. The rest of the record is kept; the payment itself is public on the
+                    blockchain anyway.</p>
+
+                <h2>Timestamps</h2>
+                <p>The file you pick never leaves your device: your browser calculates its SHA-256 fingerprint,
+                    and only that fingerprint is sent to us. A stamp you make is written to the blockchain and is
+                    public and permanent. To enforce the daily limit, the stamp service keeps your IP address with
+                    the stamp for 48 hours and then removes it. A fingerprint cannot be turned back into the file,
+                    but a short or easy-to-guess file could be matched by someone who guesses its content.</p>
+
+                <h2>Services of other companies</h2>
+                <p>Some parts of the pages are loaded from other companies, which then see your IP address and
+                    browser details under their own privacy policies:</p>
+                <ul>
+                    <li><strong>Google Fonts</strong> (fonts.googleapis.com, fonts.gstatic.com): the fonts on every
+                        page.</li>
+                    <li><strong>cdnjs by Cloudflare</strong> (cdnjs.cloudflare.com): the icons on every page.</li>
+                    <li><strong>Cloudflare Turnstile</strong> (challenges.cloudflare.com): the anti-bot check on the
+                        faucet and timestamp pages, loaded only there.</li>
+                    <li><strong>YouTube</strong> (youtube.com): the video on the Media page, loaded only there.
+                        YouTube may set its own cookies.</li>
+                </ul>
+                <p>Price and network figures come from our own explorer, explorer.sha256coin.eu. Links to
+                    exchanges, trackers, pools and social networks lead to sites with their own policies.</p>
+
+                <h2>Your rights</h2>
+                <p>You can ask what we hold about you, or ask us to delete it, at
+                    <a href="mailto:info@sha256coin.eu">info@sha256coin.eu</a>. Faucet records and server logs can be
+                    deleted; data on the blockchain cannot, by its nature.</p>
 
                 <p style="margin-top:1.4rem;"><em><strong>Regulatory Notice:</strong> S256 (SHA256Coin) is an
                         open-source, decentralized Proof-of-Work cryptocurrency. This project does not constitute
@@ -161,6 +244,9 @@
                     </a>
                     <a href="faucet.html" class="footer-email">
                       💧 Faucet
+                    </a>
+                    <a href="timestamp.html" class="footer-email">
+                      🕒 Timestamp
                     </a>
                 </div>
 

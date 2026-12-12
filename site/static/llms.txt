@@ -15,6 +15,7 @@ Key facts, as published on the website:
 - [Mining](https://sha256coin.eu/mining.html): how to mine with any SHA-256 ASIC, pool and stratum settings, setup guide.
 - [Markets](https://sha256coin.eu/markets.html): exchanges and market-data sites that list S256, with safety checks and legal and tax notes. Information only.
 - [Faucet](https://sha256coin.eu/faucet.html): free small amounts of S256 to try a wallet, one claim per day, from the website or the Discord `/faucet` command.
+- [Timestamp](https://sha256coin.eu/timestamp): free proof that a file existed at a certain time. The browser computes the file's SHA-256 (the file is never uploaded) and only that fingerprint is written to the S256 blockchain in an OP_RETURN output ("S256" + version 01 + the 32-byte hash). Verify later by dropping the same file on the page, or with the explorer API `https://explorer.sha256coin.eu/api/stamp/<sha256>`.
 - [Partners](https://sha256coin.eu/partners.html): infrastructure and data partners.
 - [Media](https://sha256coin.eu/media.html) and [Media kit](https://sha256coin.eu/media_kit.html): reviews, community content, logos and brand resources.
 

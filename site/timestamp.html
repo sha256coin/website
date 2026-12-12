@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Timestamp any file on the S256 blockchain for free. Your browser hashes the file, only its SHA-256 fingerprint is stamped, so you can later prove the file existed at that time." />
+  <title>S256 - Timestamp a file</title>
+  <!-- Basic OG tags (required for Discord/Twitter/Facebook) -->
+  <meta property="og:title" content="S256 - Timestamp a file" />
+  <meta property="og:description"
+    content="Prove a file existed at a certain time. Free, private: only its SHA-256 fingerprint goes on the S256 blockchain." />
+  <meta property="og:image" content="https://sha256coin.eu/img/og-timestamp.png" />
+  <meta property="og:url" content="https://sha256coin.eu/timestamp" />
+  <meta property="og:type" content="website" />
+  <!-- Twitter/X card (also used by some other platforms) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="S256 - Timestamp a file" />
+  <meta name="twitter:description"
+    content="Prove a file existed at a certain time. Free, private: only its SHA-256 fingerprint goes on the S256 blockchain." />
+  <meta name="twitter:image" content="https://sha256coin.eu/img/og-timestamp.png" />
+  <meta name="twitter:url" content="https://sha256coin.eu/timestamp" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="static/favicon.ico" />
+  <link rel="stylesheet" href="css/styles.css?v=2026120502" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/theme.css?v=2026120504" />
+  <link rel="stylesheet" href="css/faucet.css?v=2026113004" />
+  <link rel="stylesheet" href="css/timestamp.css?v=2026121201" />
+  <script src="js/theme-init.js?v=2026120102"></script>
+  <style>:root{--network-bar-height:0px}.navbar{top:0!important}</style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <a href="index.html" class="nav-brand-link">
+          <img src="public/s256_logo_200x200.png" alt="" class="brand-mark" width="36" height="36">
+          <span class="logo">S256</span>
+          <span class="tagline">Digital Platinum</span>
+        </a>
+      </div>
+      <button class="mobile-menu-toggle" aria-label="Toggle menu">
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="index.html#specs">Specs</a></li>
+        <li><a href="index.html#ecosystem">Ecosystem</a></li>
+        <li><a href="whitepaper.html" target="_blank">Technical Paper</a></li>
+        <li><a href="index.html#downloads">Downloads</a></li>
+        <li><a href="markets.html">Markets</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="media_kit.html">Media Kit</a></li>
+
+        <li><a href="mining.html">Mining</a></li>
+        <li>
+          <a href="media.html">Media</a>
+        </li>
+        <li><a href="faucet.html">Faucet</a></li>
+        <li><a href="timestamp.html" class="active">Timestamp</a></li>
+        <li>
+          <a href="https://explorer.sha256coin.eu" class="btn-explorer">Explorer</a>
+        </li>
+        <li>
+          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </li>
+        <li>
+          <span class="pi-symbol" id="pi-easter-egg" title="π">π</span>
+        </li>
+
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Timestamp -->
+  <section class="page-hero ts-hero">
+    <div class="container ts-wrap">
+      <p class="hero-eyebrow">Proof of existence &middot; Free &middot; Private</p>
+      <h1 class="page-title">Timestamp a file on <span class="gradient-text">S256</span></h1>
+      <p class="page-lead">Prove that a file existed at a certain time, without showing anyone the file. Your browser
+        calculates the file's SHA-256 fingerprint, and that fingerprint is written into the S256 blockchain, where it
+        can never be changed or backdated. The file itself never leaves your computer.</p>
+    </div>
+  </section>
+
+  <section class="markets-section ts-section">
+    <div class="container ts-wrap">
+
+      <article class="pool-card ts-tool">
+        <div class="pool-card-head">
+          <div>
+            <h3>Stamp or check a file</h3>
+            <span class="pool-host" id="ts-state">checking&hellip;</span>
+          </div>
+        </div>
+
+        <label class="ts-drop" id="ts-drop" for="ts-file">
+          <input type="file" id="ts-file" class="ts-file-input">
+          <i class="fa-solid fa-fingerprint" aria-hidden="true"></i>
+          <span class="ts-drop-main">Drop a file here, or <u>choose one</u></span>
+          <span class="ts-drop-sub">Hashed in your browser. Nothing is uploaded.</span>
+        </label>
+
+        <details class="ts-paste" id="ts-paste">
+          <summary>I already have the SHA-256</summary>
+          <form class="ts-paste-form" id="ts-paste-form" novalidate>
+            <input type="text" id="ts-hash-input" class="faucet-input" placeholder="64 hexadecimal characters"
+              autocomplete="off" spellcheck="false" maxlength="80" aria-label="SHA-256 of the file">
+            <button type="submit" class="btn btn-secondary">Check</button>
+          </form>
+        </details>
+
+        <div id="ts-file-info" class="ts-file-info" hidden>
+          <div class="ts-file-name" id="ts-file-name"></div>
+          <div class="ts-hash-row">
+            <span class="ts-hash-label">SHA-256</span>
+            <code id="ts-hash"></code>
+          </div>
+        </div>
+
+        <div id="ts-result" class="ts-result" role="status" aria-live="polite"></div>
+
+        <dl class="pool-facts ts-facts">
+          <div><dt>Cost</dt><dd id="ts-cost">free</dd></div>
+          <div><dt>Limit</dt><dd id="ts-limit">&hellip;</dd></div>
+          <div><dt>Confirmation</dt><dd>next block, about 20 minutes</dd></div>
+          <div><dt>Stored on chain</dt><dd>the 32-byte fingerprint only</dd></div>
+        </dl>
+      </article>
+
+      <h2 class="ts-h2">How it works</h2>
+      <ol class="ts-steps">
+        <li>
+          <strong>Fingerprint.</strong> When you pick a file, your browser calculates its SHA-256: a 64-character code
+          that belongs to exactly this file. Change one letter, one pixel or one byte and the code is completely
+          different. Nobody can rebuild the file from the code.
+        </li>
+        <li>
+          <strong>Stamp.</strong> The page checks whether this fingerprint is already on the blockchain. If not, you
+          can stamp it: our server writes the fingerprint into a small S256 transaction and pays its fee. You do not
+          need any coins or a wallet.
+        </li>
+        <li>
+          <strong>Confirm.</strong> The next block (about 20 minutes) includes the transaction. From then on the block's
+          time is the proof: the fingerprint, and so the file, existed when that block was made. Every later block
+          makes it harder to change, and after a few blocks it is practically permanent.
+        </li>
+        <li>
+          <strong>Verify, any time later.</strong> Drop the same file here again. If it is unchanged, its fingerprint
+          matches and the page shows the block and the date. Anyone can do this, and they can check it without this
+          website too (see below).
+        </li>
+      </ol>
+
+      <h2 class="ts-h2">Questions and details</h2>
+      <div class="ts-faq">
+
+        <details>
+          <summary>What does a timestamp prove, and what not?</summary>
+          <p>It proves that <strong>this exact file existed no later than the time of the block</strong> that holds
+            its fingerprint. That is useful for:</p>
+          <ul>
+            <li>showing you had a design, photo, text, recording or piece of code before a certain date, for example in
+              a dispute about who made something first;</li>
+            <li>proving a document has not been changed since a date: contracts, agreements, lab notes, logs, reports;</li>
+            <li>publishing a fingerprint now and revealing the file later (a sealed prediction, a bid, a result), so
+              people can see you did not change it afterwards;</li>
+            <li>software releases: stamping the checksums of a release shows when it was published and that the files
+              were not swapped later.</li>
+          </ul>
+          <p>It does <strong>not</strong> prove:</p>
+          <ul>
+            <li><strong>who</strong> made the file or who stamped it. The stamp has no name attached. To link it to
+              you, keep the original file and your receipt, or put your name inside the file before stamping it.</li>
+            <li>that the file did not exist <strong>earlier</strong>. Someone else may have had it before you.</li>
+            <li>that the content is true or legally valid. It is technical evidence of existence at a time; how a court
+              weighs it depends on the country and the case.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>What exactly is written on the blockchain?</summary>
+          <p>Only 37 bytes, in a data output of a transaction (an <code>OP_RETURN</code> output, which carries data and
+            no coins):</p>
+          <div class="table-scroll">
+            <table class="ts-table">
+              <thead><tr><th>Bytes</th><th>Value</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td>4</td><td><code>53 32 35 36</code></td><td>the letters "S256": marks it as an S256 timestamp</td></tr>
+                <tr><td>1</td><td><code>01</code></td><td>format version 1</td></tr>
+                <tr><td>32</td><td>the SHA-256</td><td>your file's fingerprint</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The full output script is <code>6a 25 5332353601 &lt;fingerprint&gt;</code>: <code>6a</code> is
+            <code>OP_RETURN</code>, <code>25</code> means "37 bytes follow". No file name, no size, no name, no IP
+            address, nothing else. The S256 explorer recognises this exact layout and shows it as an
+            "S256 timestamp" on the transaction page.</p>
+        </details>
+
+        <details>
+          <summary>Privacy: what do you see, and what do you keep?</summary>
+          <ul>
+            <li><strong>The file never leaves your device.</strong> The fingerprint is calculated by your browser
+              (the Web Crypto API). Only the 64-character fingerprint is sent to our server, and only when you check or
+              stamp it.</li>
+            <li><strong>A fingerprint cannot be turned back into the file.</strong> But be careful with short or
+              predictable files: if someone can guess the content (a one-word answer, a known document), they can hash
+              their guess and see that it matches. For a private short text, add something unique to it first, for
+              example a line of random characters, and keep that copy.</li>
+            <li><strong>The stamp is public and permanent.</strong> Anyone can see that this fingerprint was stamped
+              and when. It cannot be deleted, by you or by us.</li>
+            <li><strong>To prevent abuse</strong> the stamp service keeps your IP address with the stamp for 48 hours
+              (to count the daily limit), then removes it. The anti-bot check is Cloudflare Turnstile, which sees your
+              visit like any Cloudflare-protected page.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>How accurate is the time?</summary>
+          <p>A stamp is as precise as the block that holds it. S256 makes a block about every 20 minutes, so a new stamp
+            usually gets a block time within 20 minutes of when you made it.</p>
+          <p>The time in a block is written by the miner who found it, and the network only accepts it within limits:
+            it must be later than the middle of the previous 11 blocks' times, and no more than 2 hours ahead of the
+            clocks of the nodes that receive it. In practice block times are accurate to minutes. For strict use, read
+            it as "existed no later than the block time, give or take two hours". The page shows the time in UTC and in
+            your own time zone.</p>
+        </details>
+
+        <details>
+          <summary>Verify a stamp without this website</summary>
+          <p>A stamp does not depend on this site staying online. Everything needed is in the file, the blockchain and
+            your receipt:</p>
+          <ol>
+            <li>Calculate the file's SHA-256 yourself:
+              <ul>
+                <li>Linux: <code>sha256sum yourfile</code></li>
+                <li>macOS: <code>shasum -a 256 yourfile</code></li>
+                <li>Windows (PowerShell): <code>Get-FileHash yourfile</code> (letters come out in capitals, that is
+                  the same value)</li>
+              </ul>
+            </li>
+            <li>Look at the transaction from your receipt. With an S256 node (no special settings needed):
+              <pre>sha256coin-cli getrawtransaction &lt;txid&gt; true &lt;blockhash&gt;</pre>
+              One of the outputs must have the script <code>6a255332353601</code> followed by your fingerprint.
+            </li>
+            <li>Check that the block is part of the chain and read its time:
+              <pre>sha256coin-cli getblockhash &lt;height&gt;      (must print the same block hash)
+sha256coin-cli getblockheader &lt;blockhash&gt;   ("time" is the block time, in Unix seconds)</pre>
+            </li>
+          </ol>
+          <p>Or use the explorer's API: <code>https://explorer.sha256coin.eu/api/stamp/&lt;fingerprint&gt;</code>
+            answers with the transaction, block and time of the earliest stamp.</p>
+        </details>
+
+        <details>
+          <summary>The receipt</summary>
+          <p>Once a stamp is in a block, you can download a receipt: a small <code>.json</code> text file with the file
+            name and size, the fingerprint, the transaction ID, the block height, block hash and block time, the exact
+            output script, and the steps above. It holds everything needed to verify the stamp, even years later and
+            without this website.</p>
+          <p>Keep the receipt <strong>together with the original file</strong>. The receipt alone proves nothing
+            about a file you no longer have, and a copy that differs by a single byte (re-saved, compressed, a changed
+            date inside a document) has a different fingerprint. Archive the exact file you stamped.</p>
+        </details>
+
+        <details>
+          <summary>The same file stamped more than once</summary>
+          <p>If a fingerprint is on the blockchain several times, the <strong>earliest</strong> stamp is the proof;
+            later ones add nothing. This page checks first and does not stamp a file that is already stamped. It shows
+            you the existing stamp instead.</p>
+        </details>
+
+        <details>
+          <summary>Limits, costs and who pays</summary>
+          <p>Stamping is free for you. Each stamp is a small transaction of about 170 bytes; its fee (about 0.0000017
+            S256) is paid from a wallet that the S256 project funds for this purpose.</p>
+          <p>To keep it fair and the wallet from being drained, there is a limit per visitor per day and a total
+            limit per day for everyone, shown above, plus the anti-bot check. Checking (verifying) files is never
+            limited by these. If many stamps are made within one block, the service may ask you to try again after the
+            next block.</p>
+        </details>
+
+        <details>
+          <summary>Stamp with your own wallet (advanced)</summary>
+          <p>You can also make a stamp yourself, without this service, from an S256 Core wallet. Write the same 37
+            bytes into a data output:</p>
+          <pre>sha256coin-cli -named send outputs='[{"data":"5332353601&lt;fingerprint&gt;"}]' fee_rate=1</pre>
+          <p>The explorer and this page recognise it the same way. Use the fingerprint in lowercase, and check the
+            transaction before you rely on it.</p>
+        </details>
+
+        <details>
+          <summary>Why SHA-256, and why S256?</summary>
+          <p>SHA-256 is the standard fingerprint for files: it is what download pages publish as checksums, and no two
+            different files with the same SHA-256 have ever been found. It is also the algorithm S256 itself is built
+            on: S256 blocks are secured by SHA-256 proof of work, so changing an old block, and the stamp in it, would
+            mean redoing all the work done since. A timestamp is a natural fit for a coin named after the hash.</p>
+        </details>
+
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="nav-brand-link">
+            <span class="gradient-text"><i class="fa-solid fa-coins"></i> S256</span>
+          </a>
+          <p class="footer-tagline">Digital Platinum</p>
+          <a href="mailto:info@sha256coin.eu" class="footer-email">
+            <i class="fa-regular fa-envelope"></i> info@sha256coin.eu
+          </a>
+          <a href="mailto:contact@sha256coin.eu" class="footer-email">
+            <i class="fa-solid fa-envelope-open-text"></i> contact@sha256coin.eu
+          </a>
+          <a href="faucet.html" class="footer-email">
+            💧 Faucet
+          </a>
+          <a href="timestamp.html" class="footer-email">
+            🕒 Timestamp
+          </a>
+        </div>
+
+        <!-- Resources -->
+        <div class="footer-col">
+          <h4 class="footer-col-title"><i class="fa-solid fa-layer-group"></i> Resources</h4>
+          <ul>
+            <li><a href="whitepaper.html" target="_blank"><i class="fa-regular fa-file-lines"></i> Technical Paper</a>
+            </li>
+            <li><a href="https://explorer.sha256coin.eu"><i class="fa-solid fa-magnifying-glass"></i> BlockChain
+                Explorer</a>
+            </li>
+            <li><a href="https://github.com/sha256coin"><i class="fa-brands fa-github"></i> GitHub</a></li>
+            <li><a href="https://github.com/bitcoin/bitcoin"><i class="fa-brands fa-bitcoin"></i> Documentation</a></li>
+          </ul>
+        </div>
+
+        <!-- Community -->
+        <div class="footer-col">
+          <h4 class="footer-col-title"><i class="fa-solid fa-users"></i> Community</h4>
+          <ul>
+            <li>
+              <a href="https://discord.gg/dtn58HrC94" target="_blank" rel="noopener">
+                <i class="fa-brands fa-discord"></i> Discord
+              </a>
+            </li>
+            <li>
+              <a href="https://t.me/s256coin" target="_blank" rel="noopener">
+                <i class="fa-brands fa-telegram"></i> Telegram
+              </a>
+            </li>
+            <li>
+              <a href="https://bitcointalk.org/index.php?topic=5567429.msg66131557#msg66131557" target="_blank"
+                rel="noopener">
+                <i class="fa-brands fa-bitcoin"></i> Bitcointalk
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/s256coin" target="_blank" rel="noopener">
+                <i class="fa-brands fa-x-twitter"></i> Twitter / X
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tracked on -->
+        <div class="footer-col">
+          <h4 class="footer-col-title"><i class="fa-solid fa-chart-line"></i> Tracked on</h4>
+          <ul>
+            <li><a href="https://blockspot.io/coin/sha256coin/" target="_blank" rel="noopener noreferrer nofollow">Blockspot</a></li>
+            <li><a href="https://www.coincarp.com/currencies/sha256coin/" target="_blank" rel="noopener noreferrer nofollow">CoinCarp</a></li>
+            <li><a href="https://coincodex.com/crypto/sha256coin/" target="_blank" rel="noopener noreferrer nofollow">CoinCodex</a></li>
+            <li><a href="https://www.livecoinwatch.com/price/SHA256COIN-S256" target="_blank" rel="noopener noreferrer nofollow">LiveCoinWatch</a></li>
+            <li><a href="https://kissmyhash.com/coins/s256-sha256coin" target="_blank" rel="noopener noreferrer nofollow">KissMyHash</a></li>
+            <li><a href="https://miningchamp.com/" target="_blank" rel="noopener noreferrer nofollow">MiningChamp</a></li>
+          </ul>
+        </div>
+
+        <!-- Network Info -->
+        <div class="footer-col">
+          <h4 class="footer-col-title"><i class="fa-solid fa-network-wired"></i> Network</h4>
+          <dl class="network-specs">
+            <div>
+              <dt><i class="fa-solid fa-door-open"></i> Port</dt>
+              <dd>25256</dd>
+            </div>
+            <div>
+              <dt><i class="fa-solid fa-terminal"></i> RPC</dt>
+              <dd>25332</dd>
+            </div>
+            <div>
+              <dt><i class="fa-solid fa-gears"></i> Algorithm</dt>
+              <dd>SHA-256</dd>
+            </div>
+            <div>
+              <dt><i class="fa-solid fa-cube"></i> Genesis</dt>
+              <dd>Nov 30, 2025</dd>
+            </div>
+          </dl>
+        </div>
+
+      </div><!-- /.footer-grid -->
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; <span id="current-year">2026</span> S256 &mdash; Open source cryptocurrency.
+        </p>
+        <span class="footer-origin">
+          <i class="fa-solid fa-flag-usa"
+            style="color: transparent; background: linear-gradient(to right, #002B7F 33.3%, #FCD116 33.3%, #FCD116 66.6%, #CE1126 66.6%); background-clip: text; -webkit-background-clip: text; display: none;"></i>
+          <i class="fa-solid fa-bolt"></i> Hosted in <i class="fa-solid fa-location-dot"></i> <a href="https://discoveromania.ro/" target="_blank" rel="noopener" class="footer-origin-link">Romania</a> 🇷🇴
+        </span>
+        <div class="footer-bottom-links">
+          <a href="privacy.html"><i class="fa-solid fa-shield-halved fa-xs"></i> Privacy</a>
+          <a href="terms.html"><i class="fa-solid fa-file-contract fa-xs"></i> Terms</a>
+          <a href="risk-disclosure.html"><i class="fa-solid fa-triangle-exclamation fa-xs"></i> Risk Disclosure</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p><strong>Disclaimer:</strong> <em>S256 (SHA256Coin) is a fully decentralized, open-source
+            cryptocurrency based on the Proof-of-Work algorithm. There is no corporate entity, no pre-sale,
+            no pre-mine, and no developer allocation. This website is for technical and informational
+            purposes only. The software is provided "as is", without warranty of any kind. Users are solely
+            responsible for securing their private keys and seed phrases and for complying with applicable
+            local laws and tax regulations. S256 does not constitute a crypto-asset service under EU
+            Regulation 2023/1114 (MiCA).</em></p>
+      </div>
+
+    </div><!-- /.container -->
+  </footer>
+
+
+  <script src="js/script.js?v=2026103102"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="js/timestamp.js?v=2026121201"></script>
+  <script src="js/easter-egg.js?v=2026120701"></script>
+
+</body>
+
+</html>

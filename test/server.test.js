@@ -98,7 +98,7 @@ function rpc(body, headers = {}) {
 }
 
 test('pages open with and without .html', async () => {
-  for (const p of ['/', '/faucet', '/faucet.html', '/mining', '/privacy', '/terms', '/risk-disclosure',
+  for (const p of ['/', '/faucet', '/faucet.html', '/timestamp', '/timestamp.html', '/mining', '/privacy', '/terms', '/risk-disclosure',
     '/media_kit', '/media_kit.html', '/markets', '/partners', '/whitepaper.html']) {
     const res = await get(p);
     assert.equal(res.status, 200, p);
@@ -229,6 +229,48 @@ test('faucet: status and claim are passed on with the visitor address set by us'
     ['POST', '/faucet/claim', '203.0.113.8'], // nginx's entry, not the one the visitor sent
   ]);
   assert.deepEqual(JSON.parse(faucetCalls[1].body), { address: 's21qx', turnstileToken: 'tok' });
+});
+
+test('stamps: status, lookup and create reach the faucet service with only the fields it needs', async () => {
+  faucetCalls.length = 0;
+  const hash = 'AB'.repeat(32);
+  let res = await get('/stamp/status', { 'x-forwarded-for': '203.0.113.20' });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+
+  res = await get(`/stamp/lookup/${hash}`, { 'x-forwarded-for': '203.0.113.21' });
+  assert.equal(res.status, 200);
+  // refused before anything reaches the faucet (the dotted path already by the hidden-file guard)
+  for (const bad of ['abc', 'z'.repeat(64), `${hash}00`, '..%2F..%2Ffaucet%2Fstatus']) {
+    res = await get(`/stamp/lookup/${bad}`);
+    assert.ok([400, 403].includes(res.status), `${bad}: ${res.status}`);
+  }
+
+  res = await fetch(`${base}/stamp/create`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-forwarded-for': '198.51.100.9, 203.0.113.22' },
+    body: JSON.stringify({ hash, turnstileToken: 'tok', ip: '1.2.3.4' }),
+  });
+  assert.equal(res.status, 200);
+  assert.deepEqual(faucetCalls.map((c) => [c.method, c.url, c.xff]), [
+    ['GET', '/stamp/status', '203.0.113.20'],
+    ['GET', `/stamp/lookup/${hash.toLowerCase()}`, '203.0.113.21'],
+    ['POST', '/stamp/create', '203.0.113.22'],
+  ]);
+  assert.deepEqual(JSON.parse(faucetCalls[2].body), { hash, turnstileToken: 'tok' });
+});
+
+test('stamps: at most 10 creates a minute per visitor', async () => {
+  const create = (ip) => fetch(`${base}/stamp/create`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-forwarded-for': ip },
+    body: '{}',
+  });
+  for (let i = 0; i < 10; i++) assert.equal((await create('203.0.113.60')).status, 200);
+  const res = await create('203.0.113.60');
+  assert.equal(res.status, 429);
+  assert.equal((await res.json()).reason, 'rate_limited');
+  assert.equal((await create('203.0.113.61')).status, 200);
 });
 
 test('faucet: at most 10 claims a minute per visitor', async () => {

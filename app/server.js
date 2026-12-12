@@ -424,6 +424,41 @@ app.post("/faucet/claim", faucetClaimLimiter, (req, res) =>
   }),
 );
 
+// Timestamps: the page is timestamp.html; the stamp API lives in the same
+// faucet service (its own wallet), so these go through the same proxy. Only
+// the hash and the captcha token are passed on, never anything else the
+// visitor sends.
+const stampCreateLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 10,
+  message: { ok: false, reason: "rate_limited", retryAfterMs: 60000 },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+app.get("/stamp/status", apiLimiter, (req, res) => faucetProxy(req, res, "/stamp/status", { method: "GET" }));
+
+app.get("/stamp/lookup/:hash", apiLimiter, (req, res) => {
+  if (!/^[0-9a-fA-F]{64}$/.test(req.params.hash)) {
+    return res.status(400).json({ ok: false, reason: "invalid_hash" });
+  }
+  faucetProxy(req, res, "/stamp/lookup/" + req.params.hash.toLowerCase(), { method: "GET" });
+});
+
+app.post("/stamp/create", stampCreateLimiter, (req, res) =>
+  faucetProxy(req, res, "/stamp/create", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ hash: req.body && req.body.hash, turnstileToken: req.body && req.body.turnstileToken }),
+  }),
+);
+
+// Clean URL for the timestamp page (express.static also answers /timestamp,
+// this keeps it explicit like the faucet's)
+app.get("/timestamp", (req, res) => {
+  res.sendFile(path.join(SITE_DIR, "timestamp.html"));
+});
+
 // The stylesheets and scripts used to sit at the site root. Keep those URLs
 // working for pages that are already open or cached.
 const LEGACY_ASSETS = {
