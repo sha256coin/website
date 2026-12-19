@@ -300,3 +300,58 @@
   .pc-head { flex-wrap: wrap; }
   .pc-stats { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* MiningPoolStats highlight above the pool cards */
+.mps-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 980px;
+  margin: 2rem auto 0;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid rgba(245, 165, 36, 0.45);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mps-banner:hover {
+  border-color: rgba(245, 165, 36, 0.8);
+  box-shadow: 0 0 0 1px var(--glow), var(--shadow-lg);
+}
+
+.mps-banner + .pool-grid { margin-top: 1rem; }
+
+.mps-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 10px;
+  background: rgba(245, 165, 36, 0.12);
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+.mps-text { display: grid; gap: 0.15rem; flex: 1; min-width: 0; }
+.mps-text strong { font-size: 1.05rem; }
+.mps-text span:last-child { color: var(--text-light); font-size: 0.92rem; }
+
+.mps-tag {
+  justify-self: start;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.mps-btn { flex: none; padding: 0.5rem 1rem; font-size: 0.85rem; }
+
+@media (max-width: 600px) {
+  .mps-banner { flex-wrap: wrap; }
+  .mps-btn { width: 100%; justify-content: center; }
+}
