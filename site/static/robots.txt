@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /node_modules/
+Disallow: /rpc
 Sitemap: https://sha256coin.eu/sitemap.xml
