@@ -140,7 +140,7 @@
       var empty = d.balance === null || Number(d.balance) < Number(d.maxAmount);
       $("faucet-amount").textContent = fmtAmount(d.minAmount) + " to " + fmtAmount(d.maxAmount) + " S256";
       cooldownHours = d.cooldownHours;
-      $("faucet-limit").textContent = "1 per address, every " + d.cooldownHours + "h";
+      $("faucet-limit").textContent = "1 per address and per connection, every " + d.cooldownHours + "h";
       $("faucet-balance").textContent = d.balance === null ? "unavailable" : fmtAmount(d.balance) + " S256";
       $("faucet-state").textContent = empty ? "running low" : "online";
       if (d.topupAddress) {
