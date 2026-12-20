@@ -25,9 +25,14 @@
     return h > 0 ? h + "h " + (m % 60) + "m" : m + "m";
   }
 
-  function errorText(reason, retryMs) {
+  var cooldownHours = 24; // replaced by the faucet's own value in loadStatus()
+
+  function errorText(reason, retryMs, blockedBy) {
     switch (reason) {
-      case "cooldown": return "You, or that address, already claimed recently. Try again in " + duration(retryMs) + ".";
+      case "cooldown":
+        if (blockedBy === "address") return "That address already received coins in the last " + cooldownHours + " hours. Try again in " + duration(retryMs) + ".";
+        if (blockedBy === "claimer") return "Your internet connection already claimed in the last " + cooldownHours + " hours (maybe from another device or with another address). Try again in " + duration(retryMs) + ".";
+        return "You, or that address, already claimed recently. Try again in " + duration(retryMs) + ".";
       case "rate_limited": return "Slow down a little. Try again in " + Math.ceil((retryMs || 0) / 1000) + "s.";
       case "placeholder_detected": return "That looks like example text. Enter your real wallet address, without < > symbols.";
       case "invalid_address": return "That is not a valid S256 address. Check that you copied your own address.";
@@ -100,7 +105,7 @@
           form.reset();
           loadStatus();
         } else {
-          setMessage(result, "err", [errorText(d && d.reason, d && d.retryAfterMs)]);
+          setMessage(result, "err", [errorText(d && d.reason, d && d.retryAfterMs, d && d.blockedBy)]);
         }
       }).catch(function () {
         setMessage(result, "err", ["Something went wrong. Please try again."]);
@@ -134,6 +139,7 @@
       claimState.siteKey = d.turnstileSiteKey;
       var empty = d.balance === null || Number(d.balance) < Number(d.maxAmount);
       $("faucet-amount").textContent = fmtAmount(d.minAmount) + " to " + fmtAmount(d.maxAmount) + " S256";
+      cooldownHours = d.cooldownHours;
       $("faucet-limit").textContent = "1 per address, every " + d.cooldownHours + "h";
       $("faucet-balance").textContent = d.balance === null ? "unavailable" : fmtAmount(d.balance) + " S256";
       $("faucet-state").textContent = empty ? "running low" : "online";
