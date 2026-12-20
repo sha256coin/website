@@ -236,7 +236,6 @@ function validateRpcParams(method, params) {
       if (params[0] && !/^[a-fA-F0-9]{64}$/.test(params[0])) return false;
       break;
     case "validateaddress":
-    case "getaddressinfo":
       // Address validation (S256 addresses start with S, 8, or s21)
       if (params[0] && !/^(S|8|s21)[a-zA-Z0-9]{25,90}$/.test(params[0]))
         return false;
@@ -284,7 +283,6 @@ app.post("/rpc", rpcLimiter, async (req, res) => {
     "estimatesmartfee",
     "scantxoutset",
     "validateaddress",
-    "getaddressinfo",
     "getnetworkinfo",
     "getmempoolinfo",
     "getmininginfo",

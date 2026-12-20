@@ -195,6 +195,8 @@ test('rpc: allowed calls reach the node with its login, others are refused', asy
   assert.equal(rpcCalls[0].body.method, 'getblockcount');
 
   assert.equal((await rpc({ method: 'dumpprivkey', params: ['x'] })).status, 403);
+  // wallet RPC, used by neither wallet: removed from the allowlist 2026-12-20
+  assert.equal((await rpc({ method: 'getaddressinfo', params: ['S000000000000000000000000000000000'] })).status, 403);
   assert.equal((await rpc({ method: 'getblockhash', params: [-1] })).status, 400);
   assert.equal((await rpc({ method: 'getblock', params: ['not-a-hash'] })).status, 400);
   assert.equal((await rpc({ params: [] })).status, 400);
