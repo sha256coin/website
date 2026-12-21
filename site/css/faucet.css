@@ -69,3 +69,5 @@
 }
 .faucet-copy:hover { border-color: var(--amber); color: var(--primary); }
 .faucet-copy:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+.faucet-notice { max-width: none; margin-bottom: 1.5rem; }
