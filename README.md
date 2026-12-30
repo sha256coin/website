@@ -30,6 +30,7 @@ Official website for SHA256coin (S256) cryptocurrency.
 ```
 app/                               server code and pm2 config (not served)
   server.js                        the website: serves site/, proxies the faucet and RPC
+  scan.js                          balance scans for the RPC proxy: plain addresses only, one at a time
   ecosystem.config.js              pm2 config (pm2 start app/ecosystem.config.js)
 package.json, deploy.sh            dependencies and the old install script (not served)
 tools/update-sitemap.py            sets the sitemap's <lastmod> dates from git (not served, not deployed)

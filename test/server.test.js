@@ -295,7 +295,7 @@ test('rpc: a node that times out or answers too much gets one error reply, and t
   let exited = false;
   site.once('exit', () => (exited = true));
 
-  let res = await rpc({ method: 'scantxoutset', params: ['start', []] });
+  let res = await rpc({ method: 'scantxoutset', params: ['start', [{ desc: 'addr(s21qmxrw6qdh5g3ztfcwm0et5l8mvws4eva20fdh95)' }]] });
   assert.equal(res.status, 504);
   assert.deepEqual(await res.json(), { error: 'RPC timeout' });
 

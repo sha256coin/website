@@ -4,8 +4,10 @@ const express = require("express");
 const path = require("path");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
+const { ipKeyGenerator } = rateLimit;
 const cors = require("cors");
 const http = require("http");
+const { checkScanParams, ScanQueue, scan } = require("./scan");
 
 const app = express();
 
@@ -23,6 +25,17 @@ const RPC_CONFIG = {
   // How long the node may stay silent before the visitor gets a 504
   timeoutMs: parseInt(process.env.RPC_TIMEOUT_MS) || 30000,
 };
+
+// Balance scans run one at a time (see scan.js). The longest a visitor can wait
+// is waitMs + busyMs + RPC_CONFIG.timeoutMs, which must stay under nginx's 60 s.
+const SCAN_CONFIG = {
+  maxAddresses: 500, // per scan
+  maxWaiting: 50, // all visitors together; more get a 503
+  maxPerClient: 10, // waiting or running, per visitor; more get a 429
+  waitMs: parseInt(process.env.SCAN_WAIT_MS) || 10000, // for a turn
+  busyMs: parseInt(process.env.SCAN_BUSY_MS) || 10000, // for a scan started outside this proxy
+};
+const scanQueue = new ScanQueue(SCAN_CONFIG);
 
 // Validate RPC config on startup
 if (!RPC_CONFIG.user || !RPC_CONFIG.password) {
@@ -300,77 +313,98 @@ app.post("/rpc", rpcLimiter, async (req, res) => {
     return res.status(400).json({ error: "Invalid parameters" });
   }
 
-  // Build RPC request
-  const rpcRequest = JSON.stringify({
-    jsonrpc: "1.0",
-    id: "S256COIN-RPC-PROXY",
-    method: method,
-    params: params,
-  });
+  if (method === "scantxoutset") return proxyScan(req, res, params);
 
-  //console.log("DEBUG: Forwarding to daemon:", rpcRequest); // <-- ADD THIS to log the exact RPC request being sent to the daemon for debugging purposes
-
-  // Basic auth for RPC
-  const auth = Buffer.from(
-    `${RPC_CONFIG.user}:${RPC_CONFIG.password}`,
-  ).toString("base64");
-
-  // HTTP request options
-  const options = {
-    hostname: RPC_CONFIG.host,
-    port: RPC_CONFIG.port,
-    path: "/",
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Content-Length": Buffer.byteLength(rpcRequest),
-      Authorization: `Basic ${auth}`,
-    },
-    timeout: RPC_CONFIG.timeoutMs,
-  };
-
-  // Exactly one reply per request. After a timeout or an oversized answer the
-  // request to the node is destroyed, which fires "error" as well; a second
-  // reply would throw outside any handler and take the whole website down.
-  const reply = (status, body) => {
-    if (!res.headersSent) res.status(status).json(body);
-  };
-
-  // Forward request to S256 RPC
-  const rpcReq = http.request(options, (rpcRes) => {
-    let data = "";
-
-    rpcRes.on("data", (chunk) => {
-      data += chunk;
-      // Limit response size to 10MB
-      if (data.length > 10000000) {
-        reply(500, { error: "Response too large" });
-        rpcReq.destroy();
-      }
-    });
-
-    rpcRes.on("end", () => {
-      try {
-        //console.log("DEBUG: Daemon raw response:", data); // <-- ADD THIS to log the raw response from the daemon for debugging purposes
-        reply(200, JSON.parse(data));
-      } catch (e) {
-        reply(500, { error: "Invalid RPC response" });
-      }
-    });
-  });
-
-  rpcReq.on("error", () => {
-    reply(500, { error: "RPC connection failed" });
-  });
-
-  rpcReq.on("timeout", () => {
-    reply(504, { error: "RPC timeout" });
-    rpcReq.destroy();
-  });
-
-  rpcReq.write(rpcRequest);
-  rpcReq.end();
+  const reply = await callNode(method, params);
+  res.status(reply.status).json(reply.body);
 });
+
+// Sends one call to the node. Always resolves, exactly once, to the
+// { status, body } for the visitor: after a timeout or an oversized answer the
+// request is destroyed, which fires "error" as well, and that is ignored.
+function callNode(method, params) {
+  return new Promise((resolve) => {
+    const reply = (status, body) => resolve({ status, body });
+
+    const rpcRequest = JSON.stringify({
+      jsonrpc: "1.0",
+      id: "S256COIN-RPC-PROXY",
+      method: method,
+      params: params,
+    });
+    const auth = Buffer.from(
+      `${RPC_CONFIG.user}:${RPC_CONFIG.password}`,
+    ).toString("base64");
+
+    const options = {
+      hostname: RPC_CONFIG.host,
+      port: RPC_CONFIG.port,
+      path: "/",
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Content-Length": Buffer.byteLength(rpcRequest),
+        Authorization: `Basic ${auth}`,
+      },
+      timeout: RPC_CONFIG.timeoutMs,
+    };
+
+    const rpcReq = http.request(options, (rpcRes) => {
+      let data = "";
+
+      rpcRes.on("data", (chunk) => {
+        data += chunk;
+        // Limit response size to 10MB
+        if (data.length > 10000000) {
+          reply(500, { error: "Response too large" });
+          rpcReq.destroy();
+        }
+      });
+
+      rpcRes.on("end", () => {
+        try {
+          reply(200, JSON.parse(data));
+        } catch (e) {
+          reply(500, { error: "Invalid RPC response" });
+        }
+      });
+
+      // The node went away in the middle of its answer
+      rpcRes.on("error", () => reply(500, { error: "RPC connection failed" }));
+    });
+
+    rpcReq.on("error", () => {
+      reply(500, { error: "RPC connection failed" });
+    });
+
+    rpcReq.on("timeout", () => {
+      reply(504, { error: "RPC timeout" });
+      rpcReq.destroy();
+    });
+
+    rpcReq.write(rpcRequest);
+    rpcReq.end();
+  });
+}
+
+async function proxyScan(req, res, params) {
+  const problem = checkScanParams(params, SCAN_CONFIG.maxAddresses);
+  if (problem) return res.status(400).json({ error: problem });
+
+  const reply = await scanQueue.run(
+    ipKeyGenerator(req.ip),
+    () => scan(callNode, params, SCAN_CONFIG),
+    (cancel) => res.on("close", cancel),
+  );
+  if (reply.refused === "gone") return;
+  if (reply.refused === "client") {
+    return res.status(429).json({ error: "Too many balance checks at once, please slow down." });
+  }
+  if (reply.refused) {
+    return res.status(503).json({ error: "The server is busy, please try again in a moment." });
+  }
+  res.status(reply.status).json(reply.body);
+}
 
 // Handle OPTIONS preflight for CORS
 app.options("/rpc", (req, res) => {
