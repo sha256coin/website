@@ -158,9 +158,11 @@
 </section>
 <section class="pp-sec" id="s4"><h2><span class="pp-num">4</span>Sharing Data with Third Parties</h2>
 <ul>
-<li>We do not share, sell, or rent your data. In the Data safety section on Google Play this is declared as "no data shared with third parties", as Google defines sharing there.
+<li>Shared with Google: The QR code scanner (Google ML Kit) sends diagnostics (device information, app version, performance and error data) and an identifier for the installation directly to Google, for analytics. Google handles them under its own privacy policy.
 </li>
-<li>To say it plainly: the QR code scanner (Google ML Kit) does send the technical data described in section 1 directly to Google. It contains no wallet addresses, keys or recovery phrases. Google handles it under its own privacy policy.
+<li>Not shared: Your wallet addresses go only to our own servers. We do not pass them on, and the scanner's data contains no wallet addresses, keys or recovery phrases.
+</li>
+<li>We do not sell or rent any data.
 </li>
 <li>All blockchain transactions are publicly visible on the S256 blockchain. This is inherent to how blockchain technology works and is not controlled by us.
 </li>
@@ -171,9 +173,9 @@
 <ul>
 <li>Your privacy and security are our top priorities.
 </li>
-<li>Private keys and recovery phrases are generated and stored exclusively on your device using industry-standard encryption.
+<li>Private keys and recovery phrases are generated on your device and stored there encrypted with AES-256-GCM. The encryption key is itself protected by a key in the Android Keystore, which cannot leave your phone.
 </li>
-<li>Private keys are never transmitted to us, our servers, or any third party.
+<li>We never receive your private keys or recovery phrases. If Android backup is on, your phone can include the app's data in the backup in your Google account; keys and recovery phrases in it are encrypted and cannot be opened without your phone's Keystore, so a backup does not replace your written recovery phrase.
 </li>
 <li>All data the app sends is encrypted in transit (HTTPS).
 </li>
@@ -190,16 +192,14 @@
 </li>
 <li>Security Logs: Protection software on our server notes the IP addresses of connections that look like an attack. These logs are deleted automatically after about five weeks.
 </li>
-<li>Explorer Log: Until December 31, 2026 our explorer also wrote the single addresses it was asked about into its own log, without IP addresses. It no longer does; the old entries are deleted by January 30, 2027.
-</li>
-<li>All data on your device is deleted when you uninstall the app.
+<li>Uninstalling the app deletes its data from your device. Files you saved yourself, such as an exported address book, stay. If Android backup is on, a copy of the app's data, including your address book, can remain in your Google account; you can delete it there.
 </li></ul>
 </section>
 <section class="pp-sec" id="s7"><h2><span class="pp-num">7</span>User Rights</h2>
 <ul>
 <li>The app has no function for requesting the deletion of data. There are no accounts, and we cannot tell which log entries belong to you. The logs are deleted automatically, as described in section 6.
 </li>
-<li>You can uninstall the app at any time; this deletes its data from your device.
+<li>You can uninstall the app at any time. Section 6 says what is deleted then.
 </li>
 <li>This does not limit the rights the law gives you, for example under the GDPR or CCPA. For questions about them, contact us at <a href="mailto:janos.szabo@gmail.com">janos.szabo@gmail.com</a> or <a href="mailto:info@sha256coin.eu">info@sha256coin.eu</a>
 </li></ul>
@@ -230,7 +230,7 @@
 </li>
 <li>When we make changes, we will update the "Last Updated" date at the top of this policy.
 </li>
-<li>Significant changes will be communicated to you through the app or via email (if you have provided one).
+<li>Significant changes will be communicated to you through the app.
 </li>
 <li>The latest version will always be available within the app and on our website.
 </li>

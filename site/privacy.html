@@ -174,10 +174,6 @@
                     and your browser's user agent. We use these logs only for security and to stop attacks and
                     abuse. They are deleted automatically after about 14 days and are not shared.</p>
 
-                <p>Until 31 December 2026 our explorer (explorer.sha256coin.eu) also wrote the single addresses it
-                    was asked about into its own log, without IP addresses. It no longer does; the old entries are
-                    deleted by 30 January 2027.</p>
-
                 <p>Two more logs can hold such data. When a database query of the explorer is slow, the database can
                     note it in its log, including the single address it was about, without an IP address; this log is
                     deleted after about 14 days. Protection software on our server notes the IP addresses of
@@ -210,10 +206,13 @@
                     amount, the transaction and the time, and who claimed it: your Discord user ID if you used the
                     Discord command, or your IP address if you used this website. The IP address is removed from the
                     record after 48 hours. The rest of the record is kept; the payment itself is public on the
-                    blockchain anyway.</p>
+                    blockchain anyway. A backup of the server can hold an older copy of these records, with IP
+                    addresses, until that backup is deleted.</p>
 
                 <p>The faucet also writes each payment to a log: the address, the amount, the transaction and, for the
-                    Discord command, your Discord user ID. These entries are normally deleted after about a month.</p>
+                    Discord command, your Discord user ID. The log is split into
+                    daily files and the newest 30 are kept, so entries normally disappear after about a month, and
+                    later if there are days without any.</p>
 
                 <h2>Timestamps</h2>
                 <p>The file you pick never leaves your device: your browser calculates its SHA-256 fingerprint,
