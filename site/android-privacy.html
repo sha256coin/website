@@ -175,7 +175,7 @@
 </li>
 <li>Private keys and recovery phrases are generated on your device and stored there encrypted with AES-256-GCM. The encryption key is itself protected by a key in the Android Keystore, which cannot leave your phone.
 </li>
-<li>We never receive your private keys or recovery phrases. If Android backup is on, your phone can include the app's address book and normal settings in the backup in your Google account. Private keys and recovery phrases are left out of that backup, and they are not copied when you move to a new phone, so a backup does not replace your written recovery phrase or private key. A backup made by version 1.7.2 or older can still contain them, but only encrypted, and they cannot be opened without your phone's Keystore.
+<li>We never receive your private keys or recovery phrases. If Android backup is on, your phone can include the app's address book and normal settings in the backup in your Google account. Since version 1.8.0, private keys and recovery phrases are left out of that backup, and they are not copied when you move to a new phone. With older versions, the backup can include them, but only encrypted, and they cannot be opened without your phone's Keystore. A backup never replaces your written recovery phrase or private key.
 </li>
 <li>All data the app sends is encrypted in transit (HTTPS).
 </li>
@@ -192,7 +192,7 @@
 </li>
 <li>Security Logs: Protection software on our server notes the IP addresses of connections that look like an attack. These logs are deleted automatically after about five weeks.
 </li>
-<li>Uninstalling the app deletes its data from your device. Files you saved yourself, such as an exported address book, stay. If Android backup is on, a copy of your address book and normal settings can remain in your Google account; you can delete it there.
+<li>Uninstalling the app deletes its data from your device. Files you saved yourself, such as an exported address book, stay. If Android backup is on, a copy of your address book and normal settings can remain in your Google account; you can delete it there. Since version 1.8.0, this copy contains no private keys or recovery phrases. With older versions, it can include them in encrypted form.
 </li></ul>
 </section>
 <section class="pp-sec" id="s7"><h2><span class="pp-num">7</span>User Rights</h2>
