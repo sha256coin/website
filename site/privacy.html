@@ -176,7 +176,12 @@
 
                 <p>Until 31 December 2026 our explorer (explorer.sha256coin.eu) also wrote the single addresses it
                     was asked about into its own log, without IP addresses. It no longer does; the old entries are
-                    deleted after about 30 days.</p>
+                    deleted by 30 January 2027.</p>
+
+                <p>Two more logs can hold such data. When a database query of the explorer is slow, the database can
+                    note it in its log, including the single address it was about, without an IP address; this log is
+                    deleted after about 14 days. Protection software on our server notes the IP addresses of
+                    connections that look like an attack; these logs are deleted after about five weeks.</p>
 
                 <h2>Web wallet</h2>
                 <p>The web wallet runs in your browser and signs transactions there; your seed phrase and keys
@@ -184,15 +189,16 @@
                     (through sha256coin.eu/rpc) about your addresses and passes on transactions you have already
                     signed. It gets the transaction history from our explorer (explorer.sha256coin.eu).</p>
 
-                <p>A seed phrase has many addresses. To find all your coins and payments, the wallet sends the list
-                    of these addresses to our node and to our explorer: the ones you have used and the next unused
-                    ones. While answering, our server can therefore see that these addresses belong to one wallet.
-                    We use the list only for the answer and do not store it. The server logs above record that a
-                    request was made, with your IP address and the time, but not the addresses in the list.</p>
+                <p>A seed phrase has many addresses. Versions of the web wallet that use more than one send the list
+                    of them to our node and to our explorer, to find all your coins and payments: the ones you have
+                    used and the next unused ones. While answering, our server can therefore see that these
+                    addresses belong to one wallet. We use the list only for the answer and do not store it. The
+                    server logs above record that a request was made, with your IP address and the time, but not
+                    the addresses in the list.</p>
 
-                <p>A wallet opened with a private key has one address. Its history is requested with the address in
-                    the page address, so that address does appear in the server logs, as it does when you look up
-                    an address on the explorer.</p>
+                <p>When the wallet asks the explorer about a single address, because it uses only one or was opened
+                    with a private key, that address is part of the page address. It then does appear in the server
+                    logs, as it does when you look up an address on the explorer.</p>
 
                 <p>If you turn on "Remember Wallet On This Device", your seed phrase or key is kept in your own
                     browser, encrypted with a password you choose. It is never sent to our server, and we cannot open
@@ -205,6 +211,9 @@
                     Discord command, or your IP address if you used this website. The IP address is removed from the
                     record after 48 hours. The rest of the record is kept; the payment itself is public on the
                     blockchain anyway.</p>
+
+                <p>The faucet also writes each payment to a log: the address, the amount, the transaction and, for the
+                    Discord command, your Discord user ID. These entries are normally deleted after about a month.</p>
 
                 <h2>Timestamps</h2>
                 <p>The file you pick never leaves your device: your browser calculates its SHA-256 fingerprint,

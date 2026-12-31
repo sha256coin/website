@@ -116,34 +116,31 @@
                 </nav>
 <section class="pp-sec" id="s1"><h2><span class="pp-num">1</span>Data Collection and Processing</h2>
 <ul>
-<li>We do not collect personal information unless you voluntarily provide it.
-</li>
-<li>The S256 Wallet operates without requiring account registration.
+<li>We do not ask for your name, email address or phone number, and the S256 Wallet works without an account.
 </li>
 <li>Wallet creation happens locally on your device.
 </li>
 <li>We do not store or have access to your recovery phrase or private keys.
 </li>
-<li>However, certain data may be automatically collected during app usage:
+<li>To work, the app sends the following data:
 <ul class="sub">
-<li>QR Code Scanner: The scanner is Google's ML Kit and works on your phone; we never receive the camera picture. ML Kit itself sends technical data to Google for diagnostics and usage statistics: device information (such as manufacturer, model and Android version), app version, performance and error data, and an identifier for the installation that is not meant to identify you.</li>
-<li>Transaction Data: Public blockchain details such as sending/receiving addresses and transaction amounts (this is inherent to blockchain technology).</li>
-<li>Wallet Addresses: To show your balance and history and to send coins, the app sends your wallet addresses to our server (our S256 node and our explorer). A seed phrase has many addresses: app versions that use more than one send the list of them, the used ones and the next unused ones. While answering, our server can therefore see that these addresses belong to one wallet. The list is used only for the answer and is not stored.</li>
-<li>Server Logs: Like any web server, ours records each request: your IP address, the time, the page asked for and technical details your app or browser sends. When the app asks about a single address, that address can be part of the record; a list of addresses is not. These logs are deleted after about 14 days.</li>
+<li>Wallet Addresses: To show your balance and history and to send coins, the app sends your wallet addresses, transaction IDs and signed transactions to our servers (our S256 node and our explorer). A seed phrase has many addresses: app versions that use more than one send the list of them, the used ones and the next unused ones. While answering, our server can therefore see that these addresses belong to one wallet. The list is used only for the answer and is not stored.</li>
+<li>QR Code Scanner: The scanner is Google's ML Kit and works on your phone; we never receive the camera picture. ML Kit itself sends technical data to Google for diagnostics and usage analytics: device information (such as manufacturer, model and Android version), app version, performance and error data, and an identifier for the installation that is not meant to identify you.</li>
+<li>Server Logs: Like any web server, ours records each request: your IP address, the time, the page asked for and technical details your app or browser sends. When the app asks about a single address or transaction, that address or transaction ID can be part of the record; a list of addresses is not.</li>
 </ul>
 </li></ul>
 </section>
 <section class="pp-sec" id="s2"><h2><span class="pp-num">2</span>Use of Collected Data</h2>
 <ul>
-<li>Automatically collected data is used solely to ensure the wallet functions properly.
+<li>Wallet addresses, transaction IDs and signed transactions are used only to make the wallet work: to show your balance and transaction history and to send coins.
 </li>
-<li>Wallet addresses are used to answer the app's requests for your balance and transaction history and to send coins.
+<li>Google uses the technical data of the QR code scanner for diagnostics and usage analytics.
 </li>
-<li>Server logs are used only for security and to stop attacks and abuse.
+<li>Server logs are used only for security, to stop attacks and abuse and to find errors.
 </li>
 <li>We do not track, monitor, or analyze your transactions.
 </li>
-<li>We do not use collected data for marketing, advertising, or any other purpose.
+<li>We do not use collected data for marketing or advertising.
 </li></ul>
 </section>
 <section class="pp-sec" id="s3"><h2><span class="pp-num">3</span>Age Restrictions and Children&#x27;s Privacy</h2>
@@ -161,11 +158,9 @@
 </section>
 <section class="pp-sec" id="s4"><h2><span class="pp-num">4</span>Sharing Data with Third Parties</h2>
 <ul>
-<li>We do not share, sell, or rent personal data with third parties for marketing, advertising, or any commercial purpose.
+<li>We do not share, sell, or rent your data. In the Data safety section on Google Play this is declared as "no data shared with third parties", as Google defines sharing there.
 </li>
-<li>The QR code scanner (Google ML Kit) sends the technical data described in section 1 to Google. It contains no wallet addresses, keys or recovery phrases.
-</li>
-<li>Google handles that data under its own privacy policy.
+<li>To say it plainly: the QR code scanner (Google ML Kit) does send the technical data described in section 1 directly to Google. It contains no wallet addresses, keys or recovery phrases. Google handles it under its own privacy policy.
 </li>
 <li>All blockchain transactions are publicly visible on the S256 blockchain. This is inherent to how blockchain technology works and is not controlled by us.
 </li>
@@ -180,7 +175,7 @@
 </li>
 <li>Private keys are never transmitted to us, our servers, or any third party.
 </li>
-<li>The connection between the app and our servers is encrypted (HTTPS).
+<li>All data the app sends is encrypted in transit (HTTPS).
 </li>
 <li>We implement appropriate technical and organizational measures to protect against unauthorized access, alteration, or destruction of data.
 </li></ul>
@@ -191,27 +186,28 @@
 </li>
 <li>Web Server Logs (IP address, time, page): Deleted automatically after about 14 days.
 </li>
-<li>Explorer Log: Until December 31, 2026 our explorer also wrote the single addresses it was asked about into its own log, without IP addresses. It no longer does; the old entries are deleted after about 30 days.
+<li>Database Log: When a database query is slow, the database can note it in its log, including the single address it was about, without an IP address. This log is deleted automatically after about 14 days.
 </li>
-<li>We do not retain any other personal data.
+<li>Security Logs: Protection software on our server notes the IP addresses of connections that look like an attack. These logs are deleted automatically after about five weeks.
+</li>
+<li>Explorer Log: Until December 31, 2026 our explorer also wrote the single addresses it was asked about into its own log, without IP addresses. It no longer does; the old entries are deleted by January 30, 2027.
 </li>
 <li>All data on your device is deleted when you uninstall the app.
 </li></ul>
 </section>
 <section class="pp-sec" id="s7"><h2><span class="pp-num">7</span>User Rights</h2>
 <ul>
-<li>You have the right to access, modify, or request deletion of any data we hold.
+<li>The app has no function for requesting the deletion of data. There are no accounts, and we cannot tell which log entries belong to you. The logs are deleted automatically, as described in section 6.
 </li>
-<li>Since we operate as a non-custodial wallet without accounts, you may delete the app at any time. Only the server logs described above remain, until they are deleted automatically.
+<li>You can uninstall the app at any time; this deletes its data from your device.
 </li>
-<li>If you have questions or wish to exercise your privacy rights (including GDPR/CCPA rights where applicable), contact us at <a href="mailto:janos.szabo@gmail.com">janos.szabo@gmail.com</a> or <a href="mailto:info@sha256coin.eu">info@sha256coin.eu</a>
+<li>This does not limit the rights the law gives you, for example under the GDPR or CCPA. For questions about them, contact us at <a href="mailto:janos.szabo@gmail.com">janos.szabo@gmail.com</a> or <a href="mailto:info@sha256coin.eu">info@sha256coin.eu</a>
 </li></ul>
 </section>
 <section class="pp-sec" id="s8"><h2><span class="pp-num">8</span>International Data Transfers</h2>
 <ul>
 <li>Google may process the technical data of the QR code scanner in other countries, under its own privacy policy.
-</li>
-</ul>
+</li></ul>
 </section>
 <section class="pp-sec" id="s9"><h2><span class="pp-num">9</span>Blockchain Technology Notice</h2>
 <ul>
