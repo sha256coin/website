@@ -126,11 +126,10 @@
 </li>
 <li>However, certain data may be automatically collected during app usage:
 <ul class="sub">
-<li>Device Information: Includes device type, operating system, and app version for troubleshooting and compatibility purposes.</li>
+<li>QR Code Scanner: The scanner is Google's ML Kit and works on your phone; we never receive the camera picture. ML Kit itself sends technical data to Google for diagnostics and usage statistics: device information (such as manufacturer, model and Android version), app version, performance and error data, and an identifier for the installation that is not meant to identify you.</li>
 <li>Transaction Data: Public blockchain details such as sending/receiving addresses and transaction amounts (this is inherent to blockchain technology).</li>
 <li>Wallet Addresses: To show your balance and history and to send coins, the app sends your wallet addresses to our server (our S256 node and our explorer). A seed phrase has many addresses: app versions that use more than one send the list of them, the used ones and the next unused ones. While answering, our server can therefore see that these addresses belong to one wallet. The list is used only for the answer and is not stored.</li>
-<li>Server Logs: Like any web server, ours records each request: your IP address, the time and the page asked for. When the app asks about a single address, that address can be part of the record; a list of addresses is not.</li>
-<li>Push Notifications: If enabled, we collect your wallet address and device notification token to send transaction alerts.</li>
+<li>Server Logs: Like any web server, ours records each request: your IP address, the time, the page asked for and technical details your app or browser sends. When the app asks about a single address, that address can be part of the record; a list of addresses is not. These logs are deleted after about 14 days.</li>
 </ul>
 </li></ul>
 </section>
@@ -138,13 +137,11 @@
 <ul>
 <li>Automatically collected data is used solely to ensure the wallet functions properly.
 </li>
-<li>Wallet addresses and device tokens are used exclusively to deliver push notifications about incoming transactions.
-</li>
-<li>Wallet addresses are also used to answer the app's requests for your balance and transaction history.
+<li>Wallet addresses are used to answer the app's requests for your balance and transaction history and to send coins.
 </li>
 <li>Server logs are used only for security and to stop attacks and abuse.
 </li>
-<li>We do not track, monitor, or analyze your transactions beyond what is necessary for notifications.
+<li>We do not track, monitor, or analyze your transactions.
 </li>
 <li>We do not use collected data for marketing, advertising, or any other purpose.
 </li></ul>
@@ -166,13 +163,13 @@
 <ul>
 <li>We do not share, sell, or rent personal data with third parties for marketing, advertising, or any commercial purpose.
 </li>
-<li>Push notifications are delivered via Firebase Cloud Messaging (Google), which processes device tokens as a data processor on our behalf.
+<li>The QR code scanner (Google ML Kit) sends the technical data described in section 1 to Google. It contains no wallet addresses, keys or recovery phrases.
 </li>
-<li>Firebase operates under Google's privacy policy and security standards.
+<li>Google handles that data under its own privacy policy.
 </li>
 <li>All blockchain transactions are publicly visible on the S256 blockchain. This is inherent to how blockchain technology works and is not controlled by us.
 </li>
-<li>We do not track or associate blockchain data with individual users beyond notification delivery.
+<li>We do not track or associate blockchain data with individual users.
 </li></ul>
 </section>
 <section class="pp-sec" id="s5"><h2><span class="pp-num">5</span>Data Security</h2>
@@ -183,34 +180,26 @@
 </li>
 <li>Private keys are never transmitted to us, our servers, or any third party.
 </li>
-<li>Notification server data (wallet addresses and device tokens) is encrypted and protected with industry-standard security measures.
+<li>The connection between the app and our servers is encrypted (HTTPS).
 </li>
 <li>We implement appropriate technical and organizational measures to protect against unauthorized access, alteration, or destruction of data.
 </li></ul>
 </section>
 <section class="pp-sec" id="s6"><h2><span class="pp-num">6</span>Data Retention</h2>
 <ul>
-<li>Push Notification Data: Device tokens and associated wallet addresses are retained only while push notifications are enabled.
-</li>
-<li>Tokens are automatically deleted when they expire, become invalid, or when you disable notifications in the app.
-</li>
-<li>Device Information: Collected only temporarily for app functionality and not permanently stored.
-</li>
 <li>Address Lists: Not stored. They are used only while our server answers the request.
 </li>
-<li>Server Logs: Deleted automatically after at most about a month.
+<li>Web Server Logs (IP address, time, page): Deleted automatically after about 14 days.
 </li>
-<li>We do not retain any other personal data beyond what is necessary for notification delivery.
+<li>Explorer Log: Until December 31, 2026 our explorer also wrote the single addresses it was asked about into its own log, without IP addresses. It no longer does; the old entries are deleted after about 30 days.
+</li>
+<li>We do not retain any other personal data.
 </li>
 <li>All data on your device is deleted when you uninstall the app.
 </li></ul>
 </section>
 <section class="pp-sec" id="s7"><h2><span class="pp-num">7</span>User Rights</h2>
 <ul>
-<li>You may disable push notifications at any time in the app settings.
-</li>
-<li>Disabling notifications will immediately remove your device token and wallet address from our server.
-</li>
 <li>You have the right to access, modify, or request deletion of any data we hold.
 </li>
 <li>Since we operate as a non-custodial wallet without accounts, you may delete the app at any time. Only the server logs described above remain, until they are deleted automatically.
@@ -220,12 +209,9 @@
 </section>
 <section class="pp-sec" id="s8"><h2><span class="pp-num">8</span>International Data Transfers</h2>
 <ul>
-<li>Our push notification server infrastructure may be located in different geographic regions.
+<li>Google may process the technical data of the QR code scanner in other countries, under its own privacy policy.
 </li>
-<li>By using push notifications, you consent to your data (wallet addresses and device tokens) being transferred to and processed in these locations.
-</li>
-<li>We ensure that all data transfers comply with applicable data protection laws and use appropriate safeguards.
-</li></ul>
+</ul>
 </section>
 <section class="pp-sec" id="s9"><h2><span class="pp-num">9</span>Blockchain Technology Notice</h2>
 <ul>
