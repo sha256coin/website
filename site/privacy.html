@@ -153,7 +153,7 @@
         <div class="container">
             <section class="privacy-card">
                 <h1>Privacy Policy</h1>
-                <p class="privacy-date">Last updated: 12 December 2026</p>
+                <p class="privacy-date">Last updated: 31 December 2026</p>
 
                 <p>This policy covers the website sha256coin.eu, including the web wallet, the faucet and the
                     timestamp page. The Android wallet has <a href="android-privacy.html">its own policy</a>.</p>
@@ -178,7 +178,17 @@
                 <p>The web wallet runs in your browser and signs transactions there; your seed phrase and keys
                     are never sent to our server. To show balances and send coins, the wallet asks our S256 node
                     (through sha256coin.eu/rpc) about your addresses and passes on transactions you have already
-                    signed. These requests appear in the server logs above; we keep no other record of them.</p>
+                    signed. It gets the transaction history from our explorer (explorer.sha256coin.eu).</p>
+
+                <p>A seed phrase has many addresses. To find all your coins and payments, the wallet sends the list
+                    of these addresses to our node and to our explorer: the ones you have used and the next unused
+                    ones. While answering, our server can therefore see that these addresses belong to one wallet.
+                    We use the list only for the answer and do not store it. The server logs above record that a
+                    request was made, with your IP address and the time, but not the addresses in the list.</p>
+
+                <p>A wallet opened with a private key has one address. Its history is requested with the address in
+                    the page address, so that address does appear in the server logs, as it does when you look up
+                    an address on the explorer.</p>
 
                 <p>If you turn on "Remember Wallet On This Device", your seed phrase or key is kept in your own
                     browser, encrypted with a password you choose. It is never sent to our server, and we cannot open

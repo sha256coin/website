@@ -103,8 +103,8 @@
                     <h1>Privacy Policy</h1>
                     <dl class="pp-meta">
                         <div><dt>Effective date</dt><dd>November 30, 2025</dd></div>
-                        <div><dt>Last updated</dt><dd>November 7, 2026</dd></div>
-                        <div><dt>Revision</dt><dd>2026.11.07</dd></div>
+                        <div><dt>Last updated</dt><dd>December 31, 2026</dd></div>
+                        <div><dt>Revision</dt><dd>2026.12.31</dd></div>
                         <div><dt>Issued by</dt><dd>S256 Team</dd></div>
                         <div><dt>Contact</dt><dd><a href="mailto:janos.szabo@gmail.com">janos.szabo@gmail.com</a><br><a href="mailto:info@sha256coin.eu">info@sha256coin.eu</a></dd></div>
                     </dl>
@@ -128,6 +128,8 @@
 <ul class="sub">
 <li>Device Information: Includes device type, operating system, and app version for troubleshooting and compatibility purposes.</li>
 <li>Transaction Data: Public blockchain details such as sending/receiving addresses and transaction amounts (this is inherent to blockchain technology).</li>
+<li>Wallet Addresses: To show your balance and history and to send coins, the app sends your wallet addresses to our server (our S256 node and our explorer). A seed phrase has many addresses: app versions that use more than one send the list of them, the used ones and the next unused ones. While answering, our server can therefore see that these addresses belong to one wallet. The list is used only for the answer and is not stored.</li>
+<li>Server Logs: Like any web server, ours records each request: your IP address, the time and the page asked for. When the app asks about a single address, that address can be part of the record; a list of addresses is not.</li>
 <li>Push Notifications: If enabled, we collect your wallet address and device notification token to send transaction alerts.</li>
 </ul>
 </li></ul>
@@ -137,6 +139,10 @@
 <li>Automatically collected data is used solely to ensure the wallet functions properly.
 </li>
 <li>Wallet addresses and device tokens are used exclusively to deliver push notifications about incoming transactions.
+</li>
+<li>Wallet addresses are also used to answer the app's requests for your balance and transaction history.
+</li>
+<li>Server logs are used only for security and to stop attacks and abuse.
 </li>
 <li>We do not track, monitor, or analyze your transactions beyond what is necessary for notifications.
 </li>
@@ -190,9 +196,13 @@
 </li>
 <li>Device Information: Collected only temporarily for app functionality and not permanently stored.
 </li>
+<li>Address Lists: Not stored. They are used only while our server answers the request.
+</li>
+<li>Server Logs: Deleted automatically after at most about a month.
+</li>
 <li>We do not retain any other personal data beyond what is necessary for notification delivery.
 </li>
-<li>All data is deleted when you uninstall the app.
+<li>All data on your device is deleted when you uninstall the app.
 </li></ul>
 </section>
 <section class="pp-sec" id="s7"><h2><span class="pp-num">7</span>User Rights</h2>
@@ -203,7 +213,7 @@
 </li>
 <li>You have the right to access, modify, or request deletion of any data we hold.
 </li>
-<li>Since we operate as a non-custodial wallet and do not retain personal data, you may delete the app at any time without leaving any trace of personal information.
+<li>Since we operate as a non-custodial wallet without accounts, you may delete the app at any time. Only the server logs described above remain, until they are deleted automatically.
 </li>
 <li>If you have questions or wish to exercise your privacy rights (including GDPR/CCPA rights where applicable), contact us at <a href="mailto:janos.szabo@gmail.com">janos.szabo@gmail.com</a> or <a href="mailto:info@sha256coin.eu">info@sha256coin.eu</a>
 </li></ul>
